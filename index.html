@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderSoul India</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --or:#FF6B35;--deep:#1C1C2E;--gold:#F0A500;--sage:#6B9E78;
+  --cream:#FDF6EE;--bdr:#E5DDD0;--muted:#8C8C9E;--wh:#fff;--nav-h:70px;
+}
+*{margin:0;padding: 3px;;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--deep);overflow-x:hidden;}
+
+
+/* ─── NAV ─── */
+#mainNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  gap: 8px;
+  background: rgba(253,246,238,0.97);
+  backdrop-filter: blur(18px);
+  border-bottom: 1.5px solid var(--bdr);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--or);
+  cursor: pointer;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.logo b { color: var(--deep); }
+
+.navlinks {
+  display: flex;
+  gap: 1px;
+  list-style: none;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.navlinks li a {
+  font-size: .72rem;
+  font-weight: 500;
+  color: var(--deep);
+  padding: 6px 9px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+
+.navlinks li a:hover,
+.navlinks li a.on {
+  background: var(--or);
+  color: #fff;
+}
+
+.nav-admin {
+  background: var(--deep);
+  color: #fff;
+  border: none;
+  padding: 7px 13px;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-admin:hover { background: var(--or); }
+
+/* ─── HAMBURGER MENU ─── */
+.nav-ham {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.nav-ham span {
+  width: 24px;
+  height: 3px;
+  background: var(--deep);
+  border-radius: 3px;
+  transition: all .3s ease;
+}
+
+.nav-ham.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px,5px);
+}
+.nav-ham.active span:nth-child(2) { opacity: 0; }
+.nav-ham.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px,-5px);
+}
+
+/* ─── MOBILE MENU ─── */
+.mobile-menu {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+  transform: translateY(-120%);
+  transition: transform .35s ease;
+  z-index: 9998;
+}
+
+.mobile-menu.show {
+  transform: translateY(0);
+}
+
+.mobile-menu a {
+  font-size: .95rem;
+  font-weight: 600;
+  color: black;
+  cursor: pointer;
+  text-decoration: none;
+}
+/* ─── MOBILE RESPONSIVE ─── */
+
+@media (max-width:768px){
+
+  .navlinks{
+    display:none;
+  }
+
+  .nav-admin{
+    display:none;
+  }
+
+  .nav-ham{
+    display:flex;
+  }
+
+}
+
+/* ─── VIEWS ─── */
+.view{display:none;}
+.view.on{display:block;}
+#adminWrap{display:none;}
+#adminWrap.on{display:flex;}
+
+/* ─── HERO ─── */
+.hero{position:relative;height:100vh;display:flex;align-items:center;overflow:hidden;
+  background:linear-gradient(135deg,#1C1C2E 0%,#2E1500 60%,#3D1A00 100%);}
+.hero-bg{position:absolute;inset:0;
+  background:radial-gradient(ellipse 65% 65% at 78% 50%,rgba(255,107,53,.32),transparent 70%),
+  radial-gradient(ellipse 45% 60% at 18% 70%,rgba(240,165,0,.18),transparent 60%);}
+.hero-photo{position:absolute;right:0;top:0;bottom:0;width:52%;overflow:hidden;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;opacity:.4;}
+.hero-photo::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,#1C1C2E 0%,transparent 100%);}
+.hero-txt{position:relative;z-index:2;padding:0 80px;max-width:660px;}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;
+  font-size:.7rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;
+  padding:6px 16px;border:1px solid rgba(240,165,0,.4);border-radius:50px;margin-bottom:22px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5.5vw,4.8rem);
+  font-weight:900;line-height:1.06;color:#fff;margin-bottom:18px;}
+.hero h1 em{color:var(--or);font-style:italic;}
+.hero p{font-size:1.02rem;line-height:1.8;color:rgba(255,255,255,.68);margin-bottom:34px;}
+.hero-btns{display:flex;gap:14px;}
+.btn-p{background:var(--or);color:#fff;padding:13px 30px;border-radius:50px;
+  font-weight:600;font-size:.9rem;border:none;cursor:pointer;transition:all .3s;
+  font-family:'DM Sans',sans-serif;}
+.btn-p:hover{background:#e05520;transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,107,53,.4);}
+.btn-o{background:transparent;color:#fff;padding:13px 28px;border-radius:50px;
+  font-weight:500;font-size:.9rem;border:1.5px solid rgba(255,255,255,.35);cursor:pointer;
+  transition:all .3s;font-family:'DM Sans',sans-serif;}
+.btn-o:hover{background:rgba(255,255,255,.1);}
+.hero-stats{position:absolute;bottom:48px;left:80px;display:flex;gap:44px;}
+.stat-n{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;color:#fff;line-height:1;}
+.stat-l{font-size:.76rem;letter-spacing:1px;color:var(--gold);margin-top:3px;}
+
+/* ─── SECTION ─── */
+.sec{padding:80px;}
+.sec-hdr{text-align:center;margin-bottom:48px;}
+.sec-tag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:3px;
+  color:var(--or);text-transform:uppercase;display:block;margin-bottom:10px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.2vw,2.6rem);
+  font-weight:900;color:var(--deep);line-height:1.2;}
+.sec-title em{color:var(--or);font-style:italic;}
+.sec-sub{font-size:.92rem;color:var(--muted);margin-top:10px;line-height:1.7;}
+
+/* ─── BREADCRUMB ─── */
+.bc{display:flex;align-items:center;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+.bc-item{font-size:.82rem;color:var(--muted);cursor:pointer;
+  padding:5px 12px;border-radius:50px;border:1.5px solid var(--bdr);
+  transition:all .2s;background:#fff;}
+.bc-item:hover{border-color:var(--or);color:var(--or);}
+.bc-item.cur{background:var(--or);color:#fff;border-color:var(--or);cursor:default;}
+.bc-sep{color:var(--bdr);font-size:.9rem;}
+
+/* ─── CARDS ─── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;}
+.card{border-radius:18px;overflow:hidden;background:#fff;
+  box-shadow:0 3px 18px rgba(0,0,0,.07);cursor:pointer;
+  transition:transform .32s cubic-bezier(.25,.46,.45,.94),box-shadow .32s;}
+.card:hover{transform:translateY(-7px);box-shadow:0 18px 42px rgba(0,0,0,.13);}
+.card-img{position:relative;height:200px;overflow:hidden;}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.card:hover .card-img img{transform:scale(1.05);}
+.card-img::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,28,46,.5),transparent 55%);}
+.card-badge{position:absolute;top:13px;left:13px;z-index:1;
+  background:var(--gold);color:var(--deep);font-family:'Space Mono',monospace;
+  font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 11px;border-radius:50px;}
+.card-body{padding:18px 20px 20px;}
+.card-loc{font-size:.76rem;color:var(--or);font-weight:600;letter-spacing:.4px;margin-bottom:5px;}
+.card-title{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;
+  color:var(--deep);margin-bottom:7px;line-height:1.3;}
+.card-desc{font-size:.83rem;color:var(--muted);line-height:1.6;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--bdr);}
+.card-meta{font-size:.74rem;color:var(--muted);}
+.card-arr{width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;
+  display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;
+  font-size:.95rem;transition:background .2s;}
+.card-arr:hover{background:var(--or);}
+
+/* ─── PLACE DETAIL ─── */
+.place-hero{position:relative;height:52vh;overflow:hidden;}
+.place-hero img{width:100%;height:100%;object-fit:cover;}
+.place-hero-ov{position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(28,28,46,.85));
+  display:flex;flex-direction:column;justify-content:flex-end;padding:46px 80px;color:#fff;}
+.place-hero-ov h1{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;margin-bottom:10px;}
+.ptags{display:flex;gap:8px;flex-wrap:wrap;}
+.ptag{padding:5px 14px;border-radius:50px;font-size:.73rem;font-weight:600;
+  border:1px solid rgba(255,255,255,.35);color:#fff;}
+.back-btn{display:inline-flex;align-items:center;gap:7px;margin:18px 80px 0;
+  background:#fff;color:var(--deep);border:1.5px solid var(--bdr);
+  padding:8px 20px;border-radius:50px;font-size:.83rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.back-btn:hover{border-color:var(--or);color:var(--or);}
+.place-body{display:grid;grid-template-columns:1fr 310px;gap:36px;padding:40px 80px;}
+.info-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;}
+.itab{padding:8px 18px;border-radius:50px;border:2px solid var(--bdr);background:transparent;
+  cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;
+  transition:all .2s;color:var(--muted);}
+.itab.on{background:var(--deep);color:#fff;border-color:var(--deep);}
+.itab:hover:not(.on){border-color:var(--or);color:var(--or);}
+.ipanel{display:none;}
+.ipanel.on{display:block;}
+.ipanel h2{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;
+  color:var(--deep);margin:18px 0 12px;}
+.ipanel p{font-size:.9rem;color:#444;line-height:1.85;margin-bottom:12px;}
+.spot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px;}
+.spot-card{border-radius:11px;overflow:hidden;background:#fff;
+  border:1px solid var(--bdr);box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.spot-card img{width:100%;height:120px;object-fit:cover;}
+.spot-body{padding:10px 12px;}
+.spot-body h4{font-size:.88rem;font-weight:600;color:var(--deep);}
+.spot-body p{font-size:.76rem;color:var(--muted);margin-top:3px;}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px;}
+.food-card{background:#fff;border-radius:11px;padding:14px;border:1px solid var(--bdr);}
+.food-card .fi{font-size:1.8rem;margin-bottom:7px;}
+.food-card h4{font-size:.9rem;font-weight:600;color:var(--deep);}
+.food-card p{font-size:.78rem;color:var(--muted);margin-top:3px;line-height:1.5;}
+.stay-row{display:flex;gap:12px;align-items:flex-start;padding:14px;background:#fff;
+  border-radius:11px;border:1px solid var(--bdr);margin-bottom:10px;}
+.stay-icon{font-size:1.6rem;flex-shrink:0;}
+.stay-row h4{font-size:.9rem;font-weight:600;color:var(--deep);}
+.stay-row p{font-size:.8rem;color:var(--muted);margin-top:3px;line-height:1.5;}
+.stay-price{font-size:.76rem;color:var(--or);font-weight:600;margin-top:4px;}
+.adv-item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;
+  border-bottom:1px solid var(--bdr);}
+.adv-item:last-child{border:none;}
+.adv-item span{color:var(--or);font-size:1rem;flex-shrink:0;}
+.adv-item p{font-size:.9rem;color:#333;margin:0;line-height:1.5;}
+/* Mini itinerary inside place */
+.mini-day{background:#fff;border-radius:12px;border:1px solid var(--bdr);margin-bottom:10px;}
+.mini-head{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;}
+.mini-badge{width:42px;height:42px;border-radius:10px;background:var(--or);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+.mini-badge span:first-child{font-size:1rem;font-weight:900;line-height:1;}
+.mini-badge span:last-child{font-size:.55rem;letter-spacing:.5px;}
+.mini-info h4{font-size:.9rem;font-weight:600;color:var(--deep);}
+.mini-info p{font-size:.78rem;color:var(--muted);margin-top:2px;}
+.mini-body{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.mini-body.on{max-height:800px;}
+.mini-body-in{padding:0 16px 16px;border-top:1px solid var(--bdr);}
+.tl-item{display:flex;gap:12px;margin-top:12px;}
+.tl-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:5px;flex-shrink:0;}
+.tl-time{font-family:'Space Mono',monospace;font-size:.66rem;color:var(--or);font-weight:700;width:48px;flex-shrink:0;margin-top:2px;}
+.tl-info h5{font-size:.86rem;font-weight:600;color:var(--deep);}
+.tl-info p{font-size:.78rem;color:var(--muted);margin-top:2px;line-height:1.5;}
+/* Sidebar */
+.sidebar-card{background:#fff;border-radius:13px;padding:18px;
+  border:1px solid var(--bdr);margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.sidebar-card h3{font-family:'Playfair Display',serif;font-size:.96rem;font-weight:700;
+  color:var(--deep);margin-bottom:12px;}
+.info-row{display:flex;justify-content:space-between;padding:8px 0;
+  border-bottom:1px solid var(--bdr);font-size:.83rem;}
+.info-row:last-child{border:none;}
+.info-row span:first-child{color:var(--muted);}
+.info-row span:last-child{font-weight:600;color:var(--deep);}
+.tip-item{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--bdr);font-size:.82rem;}
+.tip-item:last-child{border:none;}
+
+/* ─── ITINERARY PAGE ─── */
+.itin-hero{background:linear-gradient(135deg,#2E1500,#1C1C2E);padding:64px 80px 46px;color:#fff;}
+.itin-hero h1{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;margin-bottom:7px;}
+.itin-hero p{color:rgba(255,255,255,.55);}
+.tab-row{display:flex;gap:8px;padding:18px 80px;background:#fff;
+  border-bottom:1.5px solid var(--bdr);flex-wrap:wrap;overflow-x:auto;}
+.stab{padding:8px 20px;border-radius:50px;border:2px solid var(--bdr);background:transparent;
+  cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.83rem;font-weight:500;
+  transition:all .2s;color:var(--muted);white-space:nowrap;}
+.stab.on{background:var(--deep);color:#fff;border-color:var(--deep);}
+.stab:hover:not(.on){border-color:var(--or);color:var(--or);}
+.ctab-row{display:flex;gap:8px;padding:12px 80px;background:#fafafa;
+  border-bottom:1px solid var(--bdr);flex-wrap:wrap;}
+.ctab{padding:7px 16px;border-radius:50px;border:2px solid var(--bdr);background:transparent;
+  cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;
+  transition:all .2s;color:var(--muted);}
+.ctab.on{background:var(--or);color:#fff;border-color:var(--or);}
+.ctab:hover:not(.on){border-color:var(--or);color:var(--or);}
+.itin-body{padding:36px 80px;}
+.itin-card{background:#fff;border-radius:15px;border:1px solid var(--bdr);
+  margin-bottom:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.itin-hd{display:flex;align-items:center;gap:18px;padding:20px 24px;cursor:pointer;transition:background .2s;}
+.itin-hd:hover{background:#fafafa;}
+.day-badge{min-width:50px;height:50px;border-radius:12px;background:var(--or);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.day-badge span:first-child{font-size:1.15rem;font-weight:900;line-height:1;}
+.day-badge span:last-child{font-size:.58rem;letter-spacing:.5px;opacity:.85;}
+.itin-meta{flex:1;}
+.itin-ttl{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:700;color:var(--deep);}
+.itin-sub{font-size:.8rem;color:var(--muted);margin-top:2px;}
+.itin-tog{width:30px;height:30px;border-radius:50%;border:2px solid var(--bdr);background:transparent;
+  cursor:pointer;font-size:.95rem;color:var(--muted);transition:all .3s;}
+.itin-bd{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.itin-bd.on{max-height:1400px;}
+.itin-bd-in{padding:0 24px 24px;border-top:1px solid var(--bdr);}
+.timeline{margin-top:18px;}
+.tl-row{display:flex;gap:14px;margin-bottom:18px;}
+.tl-dot-lg{width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:5px;
+  flex-shrink:0;position:relative;}
+.tl-dot-lg::after{content:'';position:absolute;top:10px;left:4px;
+  width:2px;height:calc(100% + 8px);background:var(--bdr);}
+.tl-row:last-child .tl-dot-lg::after{display:none;}
+.tl-t{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--or);
+  font-weight:700;width:50px;flex-shrink:0;margin-top:3px;}
+.tl-txt h4{font-size:.9rem;font-weight:600;color:var(--deep);}
+.tl-txt p{font-size:.82rem;color:var(--muted);margin-top:2px;line-height:1.6;}
+
+/* ─── NEXT TRIP ─── */
+.nt-hero{background:linear-gradient(135deg,#0D1520,#1C2A1C,#2E1500);
+  padding:90px 80px;text-align:center;color:#fff;position:relative;overflow:hidden;}
+.nt-hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(240,165,0,.1),transparent);}
+.nt-hero>*{position:relative;z-index:1;}
+.nt-tag{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:18px;}
+.nt-dest{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:900;margin-bottom:6px;}
+.nt-dest em{color:var(--or);font-style:italic;}
+.nt-state{font-size:.9rem;color:rgba(255,255,255,.45);margin-bottom:6px;}
+.nt-dates{font-size:.88rem;color:rgba(255,255,255,.5);margin-bottom:48px;}
+.cd-row{display:flex;justify-content:center;gap:18px;margin-bottom:48px;flex-wrap:wrap;}
+.cd-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:22px 30px;min-width:110px;backdrop-filter:blur(10px);}
+.cd-n{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:#fff;line-height:1;display:block;}
+.cd-l{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;display:block;margin-top:5px;}
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:36px;}
+.hl-card{background:#fff;border-radius:13px;padding:20px;border:1px solid var(--bdr);
+  box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.hl-card .hi{font-size:1.7rem;margin-bottom:10px;}
+.hl-card h3{font-size:.96rem;font-weight:700;color:var(--deep);margin-bottom:5px;}
+.hl-card p{font-size:.82rem;color:var(--muted);line-height:1.6;}
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+.pack-card{background:#fff;border-radius:13px;padding:18px;border:1px solid var(--bdr);}
+.pack-card h3{font-family:'Playfair Display',serif;font-size:.96rem;font-weight:700;
+  margin-bottom:13px;color:var(--deep);}
+.pack-item{display:flex;align-items:center;gap:9px;padding:7px 0;
+  border-bottom:1px solid var(--bdr);font-size:.86rem;}
+.pack-item:last-child{border:none;}
+.pack-item input{accent-color:var(--or);width:15px;height:15px;cursor:pointer;}
+
+/* ─── STORIES ─── */
+.stories-hero{background:linear-gradient(135deg,#1C1C2E,#2E1500);padding:56px 80px;color:#fff;}
+.stories-hero h1{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;}
+.stories-hero p{color:rgba(255,255,255,.55);margin-top:7px;}
+.stories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;padding:46px 80px;}
+.story-card{background:#fff;border-radius:17px;overflow:hidden;
+  box-shadow:0 3px 16px rgba(0,0,0,.08);transition:all .3s;cursor:pointer;}
+.story-card:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(0,0,0,.13);}
+.story-img{width:100%;height:210px;object-fit:cover;}
+.story-body{padding:20px;}
+.story-meta{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.story-tag{background:var(--or);color:#fff;font-size:.63rem;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:50px;}
+.story-by{font-size:.76rem;color:var(--muted);}
+.story-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+  color:var(--deep);margin-bottom:7px;line-height:1.35;}
+.story-card p{font-size:.83rem;color:var(--muted);line-height:1.6;}
+.story-foot{display:flex;align-items:center;justify-content:space-between;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--bdr);}
+.story-date{font-size:.76rem;color:var(--muted);}
+.read-more{font-size:.8rem;color:var(--or);font-weight:600;}
+
+/* Story detail */
+.sd-hero{position:relative;height:48vh;overflow:hidden;}
+.sd-hero img{width:100%;height:100%;object-fit:cover;}
+.sd-hero-ov{position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.18),rgba(28,28,46,.84));
+  display:flex;flex-direction:column;justify-content:flex-end;padding:44px 80px;color:#fff;}
+.sd-hero-ov h1{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;margin-bottom:9px;}
+.auth-box{display:flex;align-items:center;gap:14px;background:#fff;border-radius:13px;
+  padding:18px 22px;margin:22px 80px;border:1px solid var(--bdr);}
+.auth-av{width:50px;height:50px;border-radius:50%;background:var(--or);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;flex-shrink:0;}
+.auth-info h4{font-weight:600;color:var(--deep);font-size:.9rem;}
+.auth-info p{font-size:.8rem;color:var(--muted);margin-top:2px;}
+.story-content{max-width:740px;margin:0 auto;padding:44px 40px;
+  font-size:.95rem;line-height:1.95;color:#333;}
+.story-content h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;
+  color:var(--deep);margin:28px 0 12px;}
+.story-content p{margin-bottom:16px;}
+
+/* ─── CONTACT ─── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:84vh;}
+.contact-l{background:linear-gradient(135deg,#1C1C2E,#2E1500);
+  padding:76px 52px;color:#fff;display:flex;flex-direction:column;justify-content:center;}
+.contact-l h2{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;margin-bottom:14px;line-height:1.2;}
+.contact-l p{color:rgba(255,255,255,.58);line-height:1.8;margin-bottom:40px;}
+.ci-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:22px;}
+.ci-icon{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ci-info h4{font-size:.78rem;color:var(--gold);margin-bottom:2px;letter-spacing:.5px;}
+.ci-info p{font-size:.9rem;color:#fff;}
+.contact-r{padding:76px 52px;display:flex;flex-direction:column;justify-content:center;}
+.contact-r h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:26px;color:var(--deep);}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.4px;margin-bottom:6px;}
+.fg input,.fg textarea,.fg select{width:100%;padding:12px 15px;border:2px solid var(--bdr);
+  border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;
+  background:#fff;color:var(--deep);outline:none;transition:border-color .2s;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--or);}
+.fg textarea{resize:vertical;min-height:105px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+
+/* ─── ADMIN LOGIN ─── */
+.al-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#1C1C2E,#2E1500);}
+.al-box{background:#fff;border-radius:20px;padding:52px 44px;
+  width:400px;max-width:92vw;box-shadow:0 26px 65px rgba(0,0,0,.3);}
+.al-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;
+  color:var(--or);text-align:center;margin-bottom:4px;}
+.al-sub{text-align:center;color:var(--muted);font-size:.83rem;margin-bottom:32px;}
+.al-err{background:#FFF0ED;border:1px solid #F4B5A6;border-radius:8px;
+  padding:10px 13px;color:#C4603A;font-size:.83rem;margin-bottom:13px;display:none;}
+.al-err.on{display:block;}
+.al-inp{width:100%;padding:12px 15px;border:2px solid var(--bdr);border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;margin-bottom:13px;outline:none;
+  transition:border-color .2s;}
+.al-inp:focus{border-color:var(--or);}
+.al-btn{width:100%;padding:13px;border-radius:10px;background:var(--or);color:#fff;
+  font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:600;border:none;
+  cursor:pointer;transition:background .3s;}
+.al-btn:hover{background:#e05520;}
+
+/* ─── ADMIN PANEL ─── */
+#adminWrap{min-height:100vh;background:#F2F4FA;}
+.adm-side{width:250px;flex-shrink:0;background:var(--deep);
+  min-height:100vh;padding:26px 0;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.adm-brand{padding:0 24px 24px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px;}
+.adm-brand h2{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;font-weight:900;}
+.adm-brand p{font-size:.7rem;color:rgba(255,255,255,.3);margin-top:2px;}
+.anav{display:flex;align-items:center;gap:10px;padding:11px 24px;color:rgba(255,255,255,.5);
+  cursor:pointer;transition:all .2s;font-size:.84rem;border-left:3px solid transparent;}
+.anav:hover{color:#fff;background:rgba(255,255,255,.05);}
+.anav.on{color:#fff;background:rgba(255,107,53,.16);border-left-color:var(--or);}
+.adm-logout{margin:14px 24px 0;padding:9px;border-radius:9px;background:rgba(255,255,255,.05);
+  color:rgba(255,255,255,.4);border:none;cursor:pointer;width:calc(100% - 48px);
+  font-family:'DM Sans',sans-serif;font-size:.82rem;transition:all .2s;}
+.adm-logout:hover{background:rgba(255,107,53,.22);color:#fff;}
+.adm-main{flex:1;overflow-y:auto;}
+.adm-hdr{background:#fff;padding:17px 34px;border-bottom:1px solid #DEE3EF;
+  display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;}
+.adm-hdr h1{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--deep);}
+.adm-content{padding:26px 34px;}
+.asec{display:none;}
+.asec.on{display:block;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:26px;}
+.sc{background:#fff;border-radius:13px;padding:20px;border:1px solid #DEE3EF;}
+.sc .si{font-size:1.5rem;margin-bottom:9px;}
+.sc .sn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--deep);}
+.sc .sl{font-size:.78rem;color:var(--muted);margin-top:3px;}
+.atable{background:#fff;border-radius:13px;overflow:hidden;border:1px solid #DEE3EF;}
+.atable table{width:100%;border-collapse:collapse;}
+.atable th{background:#F2F4FA;padding:11px 16px;font-size:.76rem;font-weight:600;
+  letter-spacing:.4px;color:var(--muted);text-align:left;border-bottom:1px solid #DEE3EF;}
+.atable td{padding:13px 16px;font-size:.86rem;border-bottom:1px solid #EEF1F8;color:var(--deep);}
+.atable tr:last-child td{border:none;}
+.atable tr:hover td{background:#FAFBFF;}
+.act-btns{display:flex;gap:7px;}
+.be{padding:5px 12px;border-radius:7px;background:#EEF2FF;color:#4F46E5;border:none;
+  cursor:pointer;font-size:.76rem;font-weight:500;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.be:hover{background:#4F46E5;color:#fff;}
+.bd{padding:5px 12px;border-radius:7px;background:#FFF0EE;color:#E53E3E;border:none;
+  cursor:pointer;font-size:.76rem;font-weight:500;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.bd:hover{background:#E53E3E;color:#fff;}
+.add-btn{display:inline-flex;align-items:center;gap:7px;background:var(--or);color:#fff;
+  border:none;padding:9px 19px;border-radius:9px;font-family:'DM Sans',sans-serif;
+  font-weight:600;font-size:.83rem;cursor:pointer;transition:all .2s;margin-bottom:15px;}
+.add-btn:hover{background:#e05520;}
+.afield{width:100%;padding:11px 14px;border:2px solid var(--bdr);border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:.88rem;background:#fff;color:var(--deep);
+  outline:none;transition:border-color .2s;margin-bottom:13px;}
+.afield:focus{border-color:var(--or);}
+.aform{background:#fff;border-radius:13px;padding:24px;border:1px solid #DEE3EF;margin-bottom:18px;}
+.aform h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:18px;color:var(--deep);}
+.alabel{display:block;font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.4px;margin-bottom:5px;}
+.a2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+
+/* ─── MODAL ─── */
+.moverlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;
+  display:none;align-items:center;justify-content:center;}
+.moverlay.on{display:flex;}
+.modal{background:#fff;border-radius:17px;padding:32px;width:530px;
+  max-width:95vw;max-height:90vh;overflow-y:auto;}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;
+  margin-bottom:22px;color:var(--deep);}
+.modal-btns{display:flex;gap:10px;margin-top:18px;justify-content:flex-end;}
+.mcancel{padding:9px 20px;border-radius:9px;border:2px solid var(--bdr);
+  background:transparent;font-family:'DM Sans',sans-serif;font-size:.86rem;cursor:pointer;}
+.msave{padding:9px 20px;border-radius:9px;background:var(--or);color:#fff;border:none;
+  font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.msave:hover{background:#e05520;}
+
+/* ─── FOOTER ─── */
+.foot{background:var(--deep);color:#fff;padding:64px 80px 32px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+.foot-brand p{color:rgba(255,255,255,.4);font-size:.86rem;line-height:1.75;margin-top:13px;}
+.foot-col h4{font-size:.75rem;font-weight:600;letter-spacing:2px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:16px;}
+.foot-col a{display:block;font-size:.86rem;color:rgba(255,255,255,.4);
+  text-decoration:none;margin-bottom:9px;cursor:pointer;transition:color .2s;}
+.foot-col a:hover{color:#fff;}
+.foot-btm{border-top:1px solid rgba(255,255,255,.07);padding-top:26px;
+  display:flex;justify-content:space-between;align-items:center;}
+.foot-btm p{font-size:.8rem;color:rgba(255,255,255,.28);}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:26px;right:26px;z-index:99999;background:var(--deep);color:#fff;
+  padding:12px 20px;border-radius:10px;font-size:.84rem;font-weight:500;
+  opacity:0;pointer-events:none;transition:all .3s;border-left:4px solid var(--gold);
+  transform:translateY(60px);}
+.toast.on{opacity:1;transform:translateY(0);}
+
+/* ─── EMPTY STATE ─── */
+.empty{text-align:center;padding:56px 20px;color:var(--muted);}
+.empty .ei{font-size:2.8rem;margin-bottom:12px;}
+.empty h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--deep);margin-bottom:7px;}
+
+/* ─── RESPONSIVE ─── */
+/* --- MOBILE: <600px --- */
+@media (max-width: 600px) {
+  #mainNav {
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .navlinks { display: none; }
+  .nav-admin { display: none; }
+  .nav-ham { display: flex; }
+  .logo-sub { display: none; }
+  .hero-txt { padding: 0 14px; }
+  .hero-stats { left: 14px; gap: 14px; }
+  .hero-photo { display: none; }
+  .sec { padding: 36px 14px; }
+  .itin-hero, .itin-body, .nt-hero, .stories-hero, .stories-grid {
+    padding-left: 14px; padding-right: 14px;
+  }
+  .tab-row, .ctab-row { padding-left: 14px; padding-right: 14px; }
+  .place-body { grid-template-columns: 1fr; padding: 14px; }
+  .place-hero-ov, .back-btn { padding-left: 14px; padding-right: 14px; }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .foot { padding: 36px 14px 24px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .adm-side { width: 180px; }
+  .adm-content { padding: 12px; }
+  .sd-hero-ov, .auth-box, .story-content { padding-left: 14px; padding-right: 14px; }
+}
+
+/* --- TABLET: 601px–860px --- */
+@media (min-width: 601px) and (max-width: 860px) {
+  #mainNav { padding: 0 18px; }
+  .hero-txt { padding: 0 22px; }
+  .hero-stats { left: 22px; gap: 22px; }
+  .hero-photo { display: none; }
+  .sec { padding: 44px 22px; }
+  .itin-hero, .itin-body, .nt-hero, .stories-hero, .stories-grid {
+    padding-left: 22px; padding-right: 22px;
+  }
+  .tab-row, .ctab-row { padding-left: 22px; padding-right: 22px; }
+  .place-body { grid-template-columns: 1fr; padding: 28px 22px; }
+  .place-hero-ov, .back-btn { padding-left: 22px; padding-right: 22px; }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .foot { padding: 44px 22px 28px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .adm-side { width: 195px; }
+  .adm-content { padding: 14px; }
+  .sd-hero-ov, .auth-box, .story-content { padding-left: 22px; padding-right: 22px; }
+}
+
+/* --- DESKTOP: >860px --- */
+@media (min-width: 861px) {
+  #mainNav { padding: 0 24px; }
+  .navlinks { display: flex; }
+  .nav-admin { display: inline-flex; }
+  .nav-ham { display: none; }
+  .hero-txt { padding: 0 80px; }
+  .hero-stats { left: 80px; gap: 44px; }
+  .hero-photo { display: block; }
+  .sec { padding: 80px; }
+  .itin-hero, .itin-body, .nt-hero, .stories-hero, .stories-grid {
+    padding-left: 80px; padding-right: 80px;
+  }
+  .tab-row, .ctab-row { padding-left: 80px; padding-right: 80px; }
+  .place-body { grid-template-columns: 1fr 310px; padding: 40px 80px; }
+  .place-hero-ov, .back-btn { padding-left: 80px; padding-right: 80px; }
+  .contact-wrap { grid-template-columns: 1fr 1fr; }
+  .foot-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .foot { padding: 64px 80px 32px; }
+  .stats-row { grid-template-columns: repeat(4, 1fr); }
+  .adm-side { width: 250px; }
+  .adm-content { padding: 26px 34px; }
+  .sd-hero-ov, .auth-box, .story-content { padding-left: 80px; padding-right: 80px; }
+}
+
+
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #ede8e0; }
+::-webkit-scrollbar-thumb { background: var(--or); border-radius: 3px; }
+
+/* ─── ADMIN MOBILE FIX ─── */
+@media (max-width: 600px) {
+
+  /* Admin layout */
+  #adminWrap {
+    flex-direction: column;
+  }
+
+  .adm-side {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    position: relative;
+    padding: 16px 0;
+  }
+
+  .adm-brand {
+    padding: 0 16px 16px;
+  }
+
+  .anav {
+    padding: 10px 16px;
+    font-size: 0.78rem;
+  }
+
+  .adm-logout {
+    width: calc(100% - 32px);
+    margin: 10px 16px 16px;
+  }
+
+  .adm-main {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .adm-hdr {
+    padding: 12px 16px;
+  }
+
+  .adm-content {
+    padding: 12px 16px;
+  }
+
+  /* Stats row */
+  .stats-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* ─── TABLE FIX ─── */
+  .atable {
+    width: 100%;
+    overflow-x: auto; /* horizontal scroll if table is wide */
+    -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+  }
+
+  .atable table {
+    width: 100%;
+    min-width: 500px; /* prevents columns from squishing too much */
+    border-collapse: collapse;
+  }
+
+  .atable th,
+  .atable td {
+    font-size: 0.78rem;
+    padding: 8px 10px;
+    white-space: nowrap; /* prevents text wrapping in cells */
+    text-align: left;
+  }
+
+  /* Forms */
+  .a2 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .aform,
+  .afield,
+  .add-btn,
+  .al-btn,
+  .be,
+  .bd {
+    width: 100%;
+  }
+
+  /* Modal */
+  .modal {
+    width: 95%;
+    padding: 16px;
+  }
+
+  /* Smaller buttons */
+  .act-btns {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="mainNav">
+  <div class="logo" onclick="nav('home')">
+    Wander<b>Soul</b>
+    <span class="logo-sub" style="font-size:.68rem;color:var(--gold);font-family:'Space Mono',monospace">
+      🇮🇳 India
+    </span>
+  </div>
+
+  <!-- Desktop Links -->
+  <ul class="navlinks">
+    <li><a id="nl-home" class="on" onclick="nav('home')">Home</a></li>
+    <li><a id="nl-itinerary" onclick="nav('itinerary')">Itinerary</a></li>
+    <li><a id="nl-nexttrip" onclick="nav('nexttrip')">Next Trip</a></li>
+    <li><a id="nl-stories" onclick="nav('stories')">Stories</a></li>
+    <li><a id="nl-contact" onclick="nav('contact')">Contact</a></li>
+  </ul>
+
+  <!-- Admin Button -->
+  <button class="nav-admin" onclick="nav('admin')">⚙ Admin</button>
+
+  <!-- Hamburger -->
+  <button class="nav-ham" id="ham-btn" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="javascript:void(0)" onclick="nav('home');toggleMenu()">🏠 Home</a>
+  <a href="javascript:void(0)" onclick="nav('itinerary');toggleMenu()">📋 Itinerary</a>
+  <a href="javascript:void(0)" onclick="nav('nexttrip');toggleMenu()">✈️ Next Trip</a>
+  <a href="javascript:void(0)" onclick="nav('stories');toggleMenu()">📖 Stories</a>
+  <a href="javascript:void(0)" onclick="nav('contact');toggleMenu()">📬 Contact</a>
+  <a href="javascript:void(0)" onclick="nav('admin');toggleMenu()">⚙ Admin</a>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="view on" id="v-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=900&h=800&fit=crop" alt="India"></div>
+    <div class="hero-txt">
+      <div class="hero-pill">🇮🇳 Incredible India — Personal Travelogue</div>
+      <h1>One Country,<br><em>Infinite</em> Journeys</h1>
+      <p>A personal diary exploring Bharat's mountains, deserts, temples & streets — one state at a time.</p>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="nav('stories')">Read Stories</button>
+        <button class="btn-o" onclick="nav('nexttrip')">Next Journey →</button>
+      </div>
+    </div>
+    
+    <div class="hero-stats">
+      <div><div class="stat-n" id="hs-states">15</div><div class="stat-l">States</div></div>
+      <div><div class="stat-n" id="hs-cities">60+</div><div class="stat-l">Cities</div></div>
+      <div><div class="stat-n" id="hs-years">5</div><div class="stat-l">Years</div></div>
+      <div><div class="stat-n" id="hs-stories">80</div><div class="stat-l">Stories</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-hdr">
+      <span class="sec-tag">Drill Into India</span>
+      <h2 class="sec-title">Country → State → City → <em>Adventure</em></h2>
+      <p class="sec-sub"><b>Explore India One Destination at a Time.</b><br>
+        Discover beautiful states, vibrant cities, and unforgettable adventures.</p>
+    </div>
+    <div class="bc" id="hier-bc"></div>
+    <div class="grid" id="hier-grid"></div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">Wander<b>Soul</b></div>
+        <p id="foot-text">A personal India travel journal — sharing the raw, real and remarkable from every corner of Bharat.</p>
+      </div>
+      <div class="foot-col"><h4>Explore</h4>
+        <a onclick="nav('home')">Home</a><a onclick="nav('stories')">Stories</a><a onclick="nav('itinerary')">Itinerary</a>
+      </div>
+      <div class="foot-col"><h4>Plan</h4>
+        <a onclick="nav('nexttrip')">Next Trip</a><a onclick="nav('contact')">Contact</a>
+      </div>
+      <div class="foot-col"><h4>Connect</h4>
+        <a>Instagram</a><a>YouTube</a><a>Telegram</a>
+      </div>
+    </div>
+    <div class="foot-btm">
+      <p id="foot-copy">© 2025 WanderSoul India. All adventures reserved.</p>
+      <p>Made with ❤️ & chai</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ PLACE DETAIL ═══════════ -->
+<div class="view" id="v-place">
+  <button class="back-btn" id="place-back">← Back</button>
+  <div class="place-hero">
+    <img id="ph-img" src="" alt="">
+    <div class="place-hero-ov">
+      <div class="ptags" id="ph-tags"></div>
+      <h1 id="ph-title"></h1>
+    </div>
+  </div>
+  <div class="place-body">
+    <div>
+      <div class="info-tabs">
+        <button class="itab on" onclick="switchTab('ov',this)">Overview</button>
+        <button class="itab" onclick="switchTab('spots',this)">Spots</button>
+        <button class="itab" onclick="switchTab('adv',this)">Adventure</button>
+        <button class="itab" onclick="switchTab('food',this)">Food</button>
+        <button class="itab" onclick="switchTab('stay',this)">Stay</button>
+        <button class="itab" onclick="switchTab('trans',this)">Transport</button>
+        <button class="itab" onclick="switchTab('itin',this)">Itinerary</button>
+      </div>
+      <div id="ip-ov" class="ipanel on"></div>
+      <div id="ip-spots" class="ipanel"></div>
+      <div id="ip-adv" class="ipanel"></div>
+      <div id="ip-food" class="ipanel"></div>
+      <div id="ip-stay" class="ipanel"></div>
+      <div id="ip-trans" class="ipanel"></div>
+      <div id="ip-itin" class="ipanel"></div>
+    </div>
+    <div>
+      <div class="sidebar-card"><h3>📋 Quick Info</h3><div id="ph-info"></div></div>
+      <div class="sidebar-card"><h3>💡 Tips</h3><div id="ph-tips"></div></div>
+    </div>
+  </div>
+  <footer class="foot"><div class="foot-btm" style="border:none;padding:24px 0"><p>© 2025 WanderSoul India</p><p>Made with ❤️ & chai</p></div></footer>
+</div>
+
+<!-- ═══════════ ITINERARY ═══════════ -->
+<div class="view" id="v-itinerary">
+  <div class="itin-hero">
+    <span class="sec-tag" style="color:var(--gold)">Plan Your Trip</span>
+    <h1>India Itineraries</h1>
+    <p>State-wise, city-wise day plans for every destination.</p>
+  </div>
+  <div class="tab-row" id="itin-states"></div>
+  <div class="ctab-row" id="itin-cities"></div>
+  <div class="itin-body" id="itin-days"></div>
+  <footer class="foot"><div class="foot-btm" style="border:none;padding:24px 0"><p>© 2025 WanderSoul India</p><p>Made with ❤️ & chai</p></footer>
+</div>
+
+<!-- ═══════════ NEXT TRIP ═══════════ -->
+<div class="view" id="v-nexttrip">
+  <div class="nt-hero">
+    <div class="nt-tag">⏳ Next Adventure Begins In</div>
+    <div class="nt-dest">Next Stop: <em id="nt-dest">Spiti Valley</em></div>
+    <div class="nt-state" id="nt-state">Himachal Pradesh</div>
+
+    <!-- CHANGE: Trip date -->
+    <div class="nt-dates" id="nt-dates">June 1 – June 14, 2026</div>
+
+    <div class="cd-row">
+      <div class="cd-box"><span class="cd-n" id="cd-d">00</span><span class="cd-l">Days</span></div>
+      <div class="cd-box"><span class="cd-n" id="cd-h">00</span><span class="cd-l">Hours</span></div>
+      <div class="cd-box"><span class="cd-n" id="cd-m">00</span><span class="cd-l">Mins</span></div>
+      <div class="cd-box"><span class="cd-n" id="cd-s">00</span><span class="cd-l">Secs</span></div>
+    </div>
+
+    <button class="btn-p" onclick="nav('itinerary')">View Full Itinerary →</button>
+  </div>
+
+  <section class="sec">
+    <div class="sec-hdr" style="text-align:left">
+      <span class="sec-tag">What Awaits</span>
+      <h2 class="sec-title">Highlights of <em id="nt-dest2">Spiti Valley</em></h2>
+    </div>
+
+    <div class="hl-grid" id="nt-hls"></div>
+
+    <div class="sec-hdr" style="text-align:left;margin-top:36px">
+      <span class="sec-tag">Get Ready</span>
+      <h2 class="sec-title">Packing <em>Checklist</em></h2>
+    </div>
+
+    <div class="pack-grid" id="pack-grid"></div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-btm" style="border:none;padding:24px 0">
+      <p>© 2025 WanderSoul India</p>
+      <p>Made with ❤️ & chai</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ STORIES ═══════════ -->
+<div class="view" id="v-stories">
+  <div class="stories-hero">
+    <span class="sec-tag" style="color:var(--gold)">From the Road</span>
+    <h1>Travel Stories &amp; <em style="font-style:italic;color:var(--or)">Personal Experiences</em></h1>
+    <p>Real journeys, real people, real India — stories from travellers across Bharat.</p>
+  </div>
+  <div class="stories-grid" id="stories-grid"></div>
+  <footer class="foot"><div class="foot-btm" style="border:none;padding:24px 80px"><p>© 2025 WanderSoul India</p><p>Made with ❤️ & chai</p></footer>
+</div>
+
+<!-- ═══════════ STORY DETAIL ═══════════ -->
+<div class="view" id="v-storydetail">
+  <button class="back-btn" onclick="nav('stories')">← Back to Stories</button>
+  <div class="sd-hero">
+    <img id="sd-img" src="" alt="">
+    <div class="sd-hero-ov">
+      <div class="story-meta" style="margin-bottom:10px">
+        <span class="story-tag" id="sd-tag"></span>
+        <span class="story-by" style="color:rgba(255,255,255,.6);margin-left:9px" id="sd-by"></span>
+      </div>
+      <h1 id="sd-title"></h1>
+    </div>
+  </div>
+  <div class="auth-box">
+    <div class="auth-av" id="sd-av">✈️</div>
+    <div class="auth-info"><h4 id="sd-auth"></h4><p id="sd-bio"></p></div>
+  </div>
+  <div class="story-content" id="sd-body"></div>
+  <footer class="foot"><div class="foot-btm" style="border:none;padding:24px 80px"><p>© 2025 WanderSoul India</p><p>Made with ❤️ & chai</p></footer>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div class="view" id="v-contact">
+  <div style="padding-top:var(--nav-h)">
+    <div class="contact-wrap">
+      <div class="contact-l">
+        <h2 id="c-title">Plan Your India <em style="color:var(--gold)">Adventure</em></h2>
+        <p id="c-desc">Have a travel question? Want to collaborate or share your story? I'd love to hear from you.</p>
+        <div class="ci-row"><div class="ci-icon">📧</div><div class="ci-info"><h4>EMAIL</h4><p id="c-email">Kaptaan653@gmail.com</p></div></div>
+        <div class="ci-row"><div class="ci-icon">📱</div><div class="ci-info"><h4>INSTAGRAM</h4><p id="c-ig">nikhil_3098</p></div></div>
+        <div class="ci-row"><div class="ci-icon">🌍</div><div class="ci-info"><h4>BASED IN</h4><p id="c-loc">Noida</p></div></div>
+      </div>
+      <div class="contact-r">
+        <h3>Send a Message</h3>
+        <div class="fg-row">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="Aarav"></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Sharma"></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Topic</label>
+          <select><option>Travel Advice</option><option>Collaboration</option><option>Share My Story</option><option>General</option></select>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Tell me about your dream India trip..."></textarea></div>
+        <button class="btn-p" onclick="toast('Message sent! Reply within 48hrs ✈️')">Send Message →</button>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><div class="foot-btm" style="border:none;padding:24px 80px"><p>© 2025 WanderSoul India</p><p>Made with ❤️ & chai</p></footer>
+</div>
+
+<!-- ═══════════ ADMIN LOGIN ═══════════ -->
+<div class="view" id="v-adminlogin">
+  <div class="al-wrap">
+    <div class="al-box">
+      <div class="al-logo">WanderSoul</div>
+      <div class="al-sub">Admin Access Only</div>
+      <div class="al-err" id="al-err">Incorrect username or password</div>
+      <input class="al-inp" type="text" id="al-user" placeholder="Username">
+      <input class="al-inp" type="password" id="al-pass" placeholder="Password">
+      <button class="al-btn" onclick="doLogin()">Login to Admin Panel</button>
+      <div style="text-align:center;margin-top:16px">
+        <a onclick="nav('home')" style="font-size:.78rem;color:var(--muted);cursor:pointer;">← Back to Website</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ADMIN PANEL ═══════════ -->
+<div id="adminWrap">
+  <div class="adm-side">
+    <div class="adm-brand"><h2>WanderSoul</h2><p>Admin Dashboard</p></div>
+    <div class="anav on" onclick="aNav('dashboard',this)"><span>📊</span> Dashboard</div>
+    <div class="anav" onclick="aNav('homestats',this)"><span>🏠</span> Home Stats</div>
+    <div class="anav" onclick="aNav('states',this)"><span>🗺️</span> States</div>
+    <div class="anav" onclick="aNav('cities',this)"><span>🏙️</span> Cities</div>
+    <div class="anav" onclick="aNav('itinerary',this)"><span>📋</span> Itineraries</div>
+    <div class="anav" onclick="aNav('nexttrip',this)"><span>✈️</span> Next Trip</div>
+    <div class="anav" onclick="aNav('stories',this)"><span>📖</span> Stories</div>
+    <div class="anav" onclick="aNav('packing',this)"><span>🎒</span> Packing</div>
+    <div class="anav" onclick="aNav('contact',this)"><span>📬</span> Contact</div>
+    <div class="anav" onclick="aNav('footer',this)"><span>🔗</span> Footer</div>
+    <button class="adm-logout" onclick="doLogout()">🚪 Logout</button>
+  </div>
+  <div class="adm-main">
+    <div class="adm-hdr"><h1 id="adm-ttl">Dashboard</h1><span style="font-size:.8rem;color:var(--muted)">Welcome, Admin 👋</span></div>
+    <div class="adm-content">
+
+      <div class="asec on" id="as-dashboard">
+        <div class="stats-row">
+          <div class="sc"><div class="si">🗺️</div><div class="sn" id="ds-st">0</div><div class="sl">States</div></div>
+          <div class="sc"><div class="si">🏙️</div><div class="sn" id="ds-ci">0</div><div class="sl">Cities</div></div>
+          <div class="sc"><div class="si">📖</div><div class="sn" id="ds-so">0</div><div class="sl">Stories</div></div>
+          <div class="sc"><div class="si">📋</div><div class="sn" id="ds-it">0</div><div class="sl">Itin Days</div></div>
+        </div>
+        <div class="aform">
+          <h3>Quick Actions</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px">
+            <button class="add-btn" style="margin:0;justify-content:center" onclick="aNav('states',null)">+ State</button>
+            <button class="add-btn" style="margin:0;justify-content:center" onclick="aNav('cities',null)">+ City</button>
+            <button class="add-btn" style="margin:0;justify-content:center" onclick="aNav('stories',null)">+ Story</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="asec" id="as-homestats">
+        <div class="aform"><h3>Home Page Stats</h3>
+          <div class="a2">
+            <div><label class="alabel">States Count</label><input class="afield" id="ah-st" type="text"></div>
+            <div><label class="alabel">Cities Count</label><input class="afield" id="ah-ci" type="text"></div>
+            <div><label class="alabel">Years</label><input class="afield" id="ah-yr" type="text"></div>
+            <div><label class="alabel">Stories</label><input class="afield" id="ah-so" type="text"></div>
+          </div>
+          <button class="add-btn" onclick="saveHS()">💾 Save Stats</button>
+        </div>
+      </div>
+
+      <div class="asec" id="as-states">
+        <button class="add-btn" onclick="openModal('state')">+ Add State</button>
+        <div class="atable"><table><thead><tr><th>Name</th><th>Region</th><th>Season</th><th>Actions</th></tr></thead><tbody id="st-tbody"></tbody></table></div>
+      </div>
+
+      <div class="asec" id="as-cities">
+        <button class="add-btn" onclick="openModal('city')">+ Add City</button>
+        <div class="atable"><table><thead><tr><th>City</th><th>State</th><th>Type</th><th>Actions</th></tr></thead><tbody id="ci-tbody"></tbody></table></div>
+      </div>
+
+      <div class="asec" id="as-itinerary">
+        <button class="add-btn" onclick="openModal('itin')">+ Add Itinerary Day</button>
+        <div class="atable"><table><thead><tr><th>City</th><th>Day</th><th>Title</th><th>Actions</th></tr></thead><tbody id="it-tbody"></tbody></table></div>
+      </div>
+
+      <div class="asec" id="as-nexttrip">
+        <div class="aform"><h3>Edit Next Trip</h3>
+          <div class="a2">
+            <div><label class="alabel">Destination</label><input class="afield" id="ant-d" type="text"></div>
+            <div><label class="alabel">State</label><input class="afield" id="ant-s" type="text"></div>
+            <div><label class="alabel">Date Range (display)</label><input class="afield" id="ant-dr" type="text"></div>
+            <div><label class="alabel">Countdown Date</label><input class="afield" id="ant-cd" type="date"></div>
+          </div>
+          <label class="alabel">Highlights (icon|title|desc — one per line)</label>
+          <textarea class="afield" id="ant-hl" rows="5" style="height:auto"></textarea>
+          <button class="add-btn" onclick="saveNT()">💾 Save Next Trip</button>
+        </div>
+      </div>
+
+      <div class="asec" id="as-stories">
+        <button class="add-btn" onclick="openModal('story')">+ Add Story</button>
+        <div class="atable"><table><thead><tr><th>Title</th><th>Author</th><th>Tag</th><th>Actions</th></tr></thead><tbody id="so-tbody"></tbody></table></div>
+      </div>
+
+      <div class="asec" id="as-packing">
+        <button class="add-btn" onclick="openModal('pack')">+ Add Category</button>
+        <div class="atable"><table><thead><tr><th>Icon</th><th>Category</th><th>Items</th><th>Actions</th></tr></thead><tbody id="pk-tbody"></tbody></table></div>
+      </div>
+
+      <div class="asec" id="as-contact">
+        <div class="aform"><h3>Edit Contact</h3>
+          <label class="alabel">Title</label><input class="afield" id="ac-t" type="text">
+          <label class="alabel">Description</label><textarea class="afield" id="ac-d" rows="3" style="height:auto"></textarea>
+          <div class="a2">
+            <div><label class="alabel">Email (no @ symbol to avoid spam filters)</label><input class="afield" id="ac-e" type="text"></div>
+            <div><label class="alabel">Instagram</label><input class="afield" id="ac-i" type="text"></div>
+            <div><label class="alabel">Location</label><input class="afield" id="ac-l" type="text"></div>
+          </div>
+          <button class="add-btn" onclick="saveCont()">💾 Save</button>
+        </div>
+      </div>
+
+      <div class="asec" id="as-footer">
+        <div class="aform"><h3>Edit Footer</h3>
+          <label class="alabel">Description</label><textarea class="afield" id="af-t" rows="3" style="height:auto"></textarea>
+          <label class="alabel">Copyright</label><input class="afield" id="af-c" type="text">
+          <button class="add-btn" onclick="saveFoot()">💾 Save</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+<div class="moverlay" id="m-state"><div class="modal">
+  <h2 id="m-state-ttl">Add State</h2>
+  <input type="hidden" id="ms-id">
+  <label class="alabel">State Name</label><input class="afield" id="ms-name" type="text" placeholder="Himachal Pradesh">
+  <label class="alabel">Region</label><input class="afield" id="ms-reg" type="text" placeholder="North India">
+  <div class="a2">
+    <div><label class="alabel">Best Season</label><input class="afield" id="ms-sea" type="text" placeholder="Mar–Jun, Sep–Nov"></div>
+    <div><label class="alabel">Capital</label><input class="afield" id="ms-cap" type="text" placeholder="Shimla"></div>
+  </div>
+  <label class="alabel">Description</label><textarea class="afield" id="ms-desc" rows="2" style="height:auto"></textarea>
+  <label class="alabel">Image URL</label><input class="afield" id="ms-img" type="text" placeholder="https://images.unsplash.com/...">
+  <div class="modal-btns"><button class="mcancel" onclick="closeModal('m-state')">Cancel</button><button class="msave" onclick="saveState()">Save State</button></div>
+</div></div>
+
+<div class="moverlay" id="m-city"><div class="modal">
+  <h2 id="m-city-ttl">Add City</h2>
+  <input type="hidden" id="mc-id">
+  <div class="a2">
+    <div><label class="alabel">City Name</label><input class="afield" id="mc-name" type="text" placeholder="Manali"></div>
+    <div><label class="alabel">State</label><select class="afield" id="mc-state" style="margin-bottom:0"></select></div>
+    <div><label class="alabel">Type</label><input class="afield" id="mc-type" type="text" placeholder="Hill Station"></div>
+    <div><label class="alabel">Best Time</label><input class="afield" id="mc-best" type="text" placeholder="Oct–Jun"></div>
+  </div>
+  <label class="alabel">Short Description</label><textarea class="afield" id="mc-desc" rows="2" style="height:auto"></textarea>
+  <label class="alabel">Image URL</label><input class="afield" id="mc-img" type="text">
+  <label class="alabel">Overview (full paragraphs, newline = new para)</label><textarea class="afield" id="mc-ov" rows="4" style="height:auto"></textarea>
+  <label class="alabel">Tourist Spots (name|desc|imgURL — one per line)</label><textarea class="afield" id="mc-sp" rows="4" style="height:auto" placeholder="Hadimba Temple|Ancient wooden temple|https://..."></textarea>
+  <label class="alabel">Adventure Activities (one per line)</label><textarea class="afield" id="mc-adv" rows="3" style="height:auto"></textarea>
+  <label class="alabel">Food (emoji|name|desc — one per line)</label><textarea class="afield" id="mc-food" rows="3" style="height:auto" placeholder="🍲|Siddu|Local bread with poppy seeds"></textarea>
+  <label class="alabel">Stay Options (icon|name|desc|price — one per line)</label><textarea class="afield" id="mc-stay" rows="3" style="height:auto" placeholder="🏨|Hotel Name|Description|₹2000/night"></textarea>
+  <label class="alabel">Transport (icon|name|desc|price — one per line)</label><textarea class="afield" id="mc-tran" rows="3" style="height:auto" placeholder="🏍️|Bike Rental|Royal Enfield|₹1000/day"></textarea>
+  <label class="alabel">Quick Info (label|value — one per line)</label><textarea class="afield" id="mc-info" rows="4" style="height:auto" placeholder="Altitude|2050m&#10;Language|Hindi, Pahari"></textarea>
+  <label class="alabel">Tips (emoji|tip — one per line)</label><textarea class="afield" id="mc-tips" rows="3" style="height:auto" placeholder="🌡️|Carry warm clothes even in summer"></textarea>
+  <div class="modal-btns"><button class="mcancel" onclick="closeModal('m-city')">Cancel</button><button class="msave" onclick="saveCity()">Save City</button></div>
+</div></div>
+
+<div class="moverlay" id="m-itin"><div class="modal">
+  <h2 id="m-itin-ttl">Add Itinerary Day</h2>
+  <input type="hidden" id="mi-id">
+  <div class="a2">
+    <div><label class="alabel">City</label><select class="afield" id="mi-city" style="margin-bottom:0"></select></div>
+    <div><label class="alabel">Day Number</label><input class="afield" id="mi-day" type="number" placeholder="1"></div>
+  </div>
+  <label class="alabel">Day Title</label><input class="afield" id="mi-ttl" type="text" placeholder="Arrival & Exploring Old Manali">
+  <label class="alabel">Subtitle (City, State)</label><input class="afield" id="mi-sub" type="text" placeholder="Manali, Himachal Pradesh">
+  <label class="alabel">Timeline Items (TIME|TITLE|DESCRIPTION — one per line)</label>
+  <textarea class="afield" id="mi-items" rows="7" style="height:auto" placeholder="08:00|Arrive Manali|Check in and rest&#10;11:00|Hadimba Temple|Visit the ancient wooden temple"></textarea>
+  <div class="modal-btns"><button class="mcancel" onclick="closeModal('m-itin')">Cancel</button><button class="msave" onclick="saveItin()">Save Day</button></div>
+</div></div>
+
+<div class="moverlay" id="m-story"><div class="modal">
+  <h2 id="m-story-ttl">Add Story</h2>
+  <input type="hidden" id="mso-id">
+  <label class="alabel">Title</label><input class="afield" id="mso-ttl" type="text">
+  <div class="a2">
+    <div><label class="alabel">Author Name</label><input class="afield" id="mso-auth" type="text" placeholder="Rahul Mehra"></div>
+    <div><label class="alabel">Tag/Category</label><input class="afield" id="mso-tag" type="text" placeholder="Himachal Pradesh"></div>
+    <div><label class="alabel">Date</label><input class="afield" id="mso-date" type="text" placeholder="March 2024"></div>
+  </div>
+  <label class="alabel">Author Bio</label><input class="afield" id="mso-bio" type="text" placeholder="Solo traveller from Delhi | 22 states explored">
+  <label class="alabel">Short Description (card preview)</label><textarea class="afield" id="mso-desc" rows="2" style="height:auto"></textarea>
+  <label class="alabel">Full Story (blank line = new paragraph)</label><textarea class="afield" id="mso-story" rows="8" style="height:auto"></textarea>
+  <label class="alabel">Image URL</label><input class="afield" id="mso-img" type="text">
+  <div class="modal-btns"><button class="mcancel" onclick="closeModal('m-story')">Cancel</button><button class="msave" onclick="saveStory()">Save Story</button></div>
+</div></div>
+
+<div class="moverlay" id="m-pack"><div class="modal">
+  <h2>Add Packing Category</h2>
+  <input type="hidden" id="mp-id">
+  <div class="a2">
+    <div><label class="alabel">Icon (emoji)</label><input class="afield" id="mp-icon" type="text" placeholder="🧳"></div>
+    <div><label class="alabel">Category Name</label><input class="afield" id="mp-cat" type="text" placeholder="Clothing"></div>
+  </div>
+  <label class="alabel">Items (one per line)</label><textarea class="afield" id="mp-items" rows="6" style="height:auto" placeholder="Thermal innerwear&#10;Waterproof jacket"></textarea>
+  <div class="modal-btns"><button class="mcancel" onclick="closeModal('m-pack')">Cancel</button><button class="msave" onclick="savePack()">Save</button></div>
+</div></div>
+
+<script>
+// ════════════════ CONFIG ════════════════
+var AU='admin', AP='wandersoul2025';
+var loggedIn=false, cdTimer=null, curStateId=null, curCityId=null;
+
+// ════════════════ STORAGE ════════════════
+function gs(k,d){try{var v=localStorage.getItem('ws3_'+k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function ss(k,v){try{localStorage.setItem('ws3_'+k,JSON.stringify(v));}catch(e){}}
+
+// ════════════════ DEFAULT DATA ════════════════
+var DS=[
+  {id:1,name:'Himachal Pradesh',region:'North India',desc:'Land of the gods, apple orchards, snow-capped peaks and ancient temples.',img:'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&h=400&fit=crop',season:'Mar–Jun, Sep–Nov',capital:'Shimla'},
+  {id:2,name:'Uttarakhand',region:'North India',desc:'Devbhoomi — Char Dham, Jim Corbett, Rishikesh and the mighty Garhwal Himalayas.',img:'https://images.unsplash.com/photo-1504457047772-27faf1c00561?w=600&h=400&fit=crop',season:'Apr–Jun, Sep–Nov',capital:'Dehradun'},
+  {id:3,name:'Rajasthan',region:'West India',desc:'Royal forts, golden deserts, vibrant culture — Jaipur, Udaipur and Jodhpur.',img:'https://images.unsplash.com/photo-1586612438666-ffd0ae97ad36?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',season:'Oct–Mar',capital:'Jaipur'},
+  {id:4,name:'Kerala',region:'South India',desc:"God's Own Country — backwaters, spice plantations, Ayurveda and Malabar coast.",img:'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&h=400&fit=crop',season:'Sep–Mar',capital:'Thiruvananthapuram'},
+  {id:5,name:'Goa',region:'West India',desc:"Sun, sea and spice. India's most beloved coastal escape.",img:'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&h=400&fit=crop',season:'Nov–Feb',capital:'Panaji'},
+  {id:6,name:'Ladakh',region:'North India (UT)',desc:'Land of high passes — bare mountains, monasteries and the bluest skies on Earth.',img:'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=600&h=400&fit=crop',season:'Jun–Sep',capital:'Leh'},
+];
+
+var DC=[
+  {id:1,sid:1,name:'Manali',type:'Hill Station',desc:'Snow-capped mountains, river valleys and adventure sports in this Himalayan paradise.',img:'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&h=400&fit=crop',best:'Oct–Jun',
+   ov:'Manali, nestled at 2050m in the Kullu Valley, is one of India\'s most beloved hill stations. The Beas River rushes through the valley below while snow-capped peaks tower above.\n\nOld Manali retains a charming hippie-bohemian character with cafes and backpacker hostels. In winter it becomes a snow wonderland; summer brings adventure seekers for trekking, paragliding and rafting.',
+   sp:'Hadimba Devi Temple|Unique 16th century wooden temple in the cedar forest|https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=300&h=200&fit=crop\nRohtang Pass|Snow-covered pass at 3978m — stunning views of Pir Panjal range|https://images.unsplash.com/photo-1622308644420-b20142dc993c?w=300&h=200&fit=crop\nSolang Valley|Famous for paragliding and snow activities|https://images.unsplash.com/photo-1565649488282-1e3e2c7df64f?w=300&h=200&fit=crop',
+   adv:'Paragliding at Solang Valley (₹500-800)\nRiver Rafting on Beas (₹600-1000)\nSnow activities at Rohtang Pass\nTrekking to Beas Kund (3 days)\nMountain Biking on Leh-Manali Highway',
+   food:'🍲|Siddu|Traditional Himachali steamed bread filled with poppy seeds and ghee\n🍛|Chha Gosht|Marinated lamb cooked in yogurt gravy\n☕|Café Culture|Old Manali cafés serving Israeli food and fresh coffee\n🍎|Himachali Apples|Freshest apples from Kullu orchards',
+   stay:'🏨|The Orchard Greens|Luxury resort with panoramic valley views|₹4500–8000/night\n🏡|Apple Country Resort|Mid-range hotel in apple orchards|₹2000–3500/night\n🛏️|Old Manali Hostels|Budget backpacker hostels in Old Manali|₹400–800/bed\n🏕️|Riverside Camping|Tented camps along Beas River|₹800–1500/night',
+   tran:'🏍️|Bike Rental|Royal Enfield/KTM at Mall Road|₹800–1500/day\n🚕|Local Taxi|Shared taxis to Solang/Rohtang|₹200–500/trip\n🚌|HRTC Bus|State buses to Shimla, Delhi, Dharamshala|₹300–800',
+   info:'Altitude|2050m\nLanguage|Hindi, Pahari\nBest Month|October\nAirport|Bhuntar (50km)\nFrom Delhi|540 km',
+   tips:'🌡️|Pack warm clothes even in May–June — nights get very cold\n🛣️|Rohtang Pass needs NGT permit — book online in advance\n📶|BSNL has best coverage, private networks weak at high passes\n🏍️|Book bikes early in peak season (June–August)'},
+  {id:2,sid:1,name:'Shimla',type:'Hill Station',desc:'Queen of Hills — former British summer capital with colonial charm and mountain views.',img:'https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=600&h=400&fit=crop',best:'Mar–Jun, Sep–Dec',
+   ov:'Shimla, capital of Himachal Pradesh at 2206m, was the British summer capital. The Mall Road, Christ Church, and colonial buildings give it a unique European-meets-Himalayan character.\n\nThe famous Kalka–Shimla Toy Train, a UNESCO Heritage railway, is an experience in itself. Jakhu Temple at the highest peak offers panoramic views of the Shivalik ranges.',
+   sp:'Mall Road|Famous promenade lined with shops, restaurants and colonial buildings|https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=300&h=200&fit=crop\nJakhu Temple|Ancient Hanuman temple at Shimla\'s highest point|https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=300&h=200&fit=crop\nKufri|Nearby hill resort famous for skiing and wildlife|https://images.unsplash.com/photo-1622308644420-b20142dc993c?w=300&h=200&fit=crop',
+   adv:'Skiing at Kufri (Dec–Feb)\nTrekking to Churdhar Peak (3 days)\nRock Climbing at Shoghi\nJakhu Ropeway (scenic cable car)\nCycling on Heritage Trail',
+   food:'🍕|Sidu|Local bread with walnut and poppy seed filling\n🫖|Kadha Tea|Spiced herbal tea perfect for cold evenings\n🍗|Himachali Chicken|Local style aromatic chicken curry\n🥐|Johnson\'s Café|Historic café since 1940s serving Continental food',
+   stay:'🏨|Wildflower Hall|Oberoi luxury mountain resort — pinnacle of Shimla|₹15000+/night\n🏡|Clarkes Hotel|Heritage property on Mall Road since 1898|₹4000–7000/night\n🛏️|Zostel Shimla|Best budget hostel with rooftop views|₹500–900/bed',
+   tran:'🚂|Toy Train|UNESCO Heritage Kalka–Shimla train — 5 hour scenic ride|₹300–1200\n🚌|HRTC Volvo|AC buses from Delhi (7–8 hrs)|₹500–900\n🚡|Jakhu Ropeway|Quick cable car to temple|₹250 return',
+   info:'Altitude|2206m\nLanguage|Hindi, Pahari\nBest Month|March–April\nAirport|Jubbarhatti (22km)\nFrom Delhi|350 km',
+   tips:'🚫|No vehicles on Mall Road — enjoy car-free strolling\n🐒|Watch out for monkeys at Jakhu — they steal food!\n🚂|Book Toy Train tickets well in advance — they sell out fast\n🌸|Visit March for apple and cherry blossom season'},
+  {id:3,sid:2,name:'Rishikesh',type:'Spiritual & Adventure',desc:'Yoga capital of the world and gateway to the Garhwal Himalayas.',img:'https://images.unsplash.com/photo-1650341278999-d1b5142cfe30?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cmlzaGlrZXNoJTJDJTIwaW5kaWF8ZW58MHx8MHx8fDA%3D',best:'Sep–Jun',
+   ov:'Rishikesh, where the Ganges emerges from the Himalayas, is simultaneously the yoga capital of the world and India\'s adventure tourism hub. The suspension bridges — Laxman Jhula and Ram Jhula — link ashrams, temples and cafes on both banks.\n\nThe Beatles stayed at Maharishi Mahesh Yogi\'s ashram here in 1968. Today it attracts seekers, adventure athletes and travellers from all over the world.',
+   sp:'Laxman Jhula|Famous iron suspension bridge over the Ganges, 450m long|https://images.unsplash.com/photo-1590080875515-9a2b02e6f50a?w=300&h=200&fit=crop\nTriveni Ghat|Main bathing ghat — evening aarti is absolutely magical|https://images.unsplash.com/photo-1590080875515-9a2b02e6f50a?w=300&h=200&fit=crop\nBeatles Ashram|Abandoned ashram with stunning Ganges graffiti art|https://images.unsplash.com/photo-1590080875515-9a2b02e6f50a?w=300&h=200&fit=crop',
+   adv:'White Water Rafting on Ganges (Grade 3–4)\nBungee Jumping at Jumping Heights (83m)\nGiant Swing and Flying Fox\nTrekking to Chandrashila Summit\nGanga Beach Camping',
+   food:'🍃|Vegetarian Zone|Most of Rishikesh is veg — embrace it!\n🍛|Little Buddha Café|Legendary rooftop café with Ganga views\n🥗|Chotiwala|Famous for fresh sattvic food for decades\n🍵|German Bakery|Smoothies and granola bowls for the yoga crowd',
+   stay:'🧘|Ananda Spa|World-class Ayurveda retreat|₹20000+/night\n🏡|Zostel Plus|Premium hostel with riverside setting|₹600–1200/bed\n🏕️|Camp Ganga Beach|Tented camps on the sandy Ganga banks|₹1200–2500/night',
+   tran:'🚌|Bus|Good connections to Delhi (6hrs), Haridwar (1hr)\n🛺|Auto/E-rickshaw|For in-town travel\n🚂|Train|Nearest railhead at Haridwar (24km)',
+   info:'Altitude|372m\nLanguage|Hindi, Garhwali\nBest Month|October–November\nAirport|Dehradun (42km)\nFrom Delhi|240 km',
+   tips:'🌊|Best rafting Sept–Nov and Feb–June\n🧘|Book yoga courses well in advance\n🌅|Ganga Aarti at Triveni Ghat is a must — arrive 30 mins early\n👡|Wear closed shoes — ghats are slippery'},
+  {id:4,sid:3,name:'Jaipur',type:'Heritage City',desc:'The Pink City — royal palaces, amber forts and vibrant bazaars of Rajasthan.',img:'https://images.unsplash.com/photo-1477587458883-47145ed94245?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',best:'Oct–Mar',
+   ov:'Jaipur, the Pink City, was founded in 1727 by Maharaja Jai Singh II as one of India\'s first planned cities. The old city\'s pink-washed buildings house some of the finest Rajput architecture.\n\nAmber Fort, Hawa Mahal, City Palace and Jantar Mantar form the Golden Triangle with Delhi and Agra. The old city bazaars sell block-printed textiles, blue pottery and camel leather goods.',
+   sp:'Amber Fort|Stunning hilltop fort with intricately decorated palaces|https://images.unsplash.com/photo-1477587458883-47145ed31346?w=300&h=200&fit=crop\nHawa Mahal|Palace of Winds — 953 windows for royal women|https://images.unsplash.com/photo-1599661046289-e31897846e41?w=300&h=200&fit=crop\nCity Palace|Magnificent royal complex, partially home to royal family|https://images.unsplash.com/photo-1477587458883-47145ed31346?w=300&h=200&fit=crop',
+   adv:'Hot Air Ballooning over Amber Fort\nJeep Safari to Nahargarh Fort\nCycling Tour of Old City Bazaars\nRajasthani Cooking Class\nKite Festival (Jan 14)',
+   food:'🍽️|Dal Baati Churma|Quintessential Rajasthani dish — baked wheat balls with lentils\n🌮|Pyaaz Kachori|Flaky pastry with spiced onions — Jaipur breakfast staple\n🧁|Ghewar|Rajasthani sweet made from flour, ghee and sugar syrup\n🍢|Laal Maas|Fiery red mutton curry',
+   stay:'🏰|Samode Haveli|Heritage palace hotel in old city — 475 years old|₹8000–20000/night\n🏡|Pearl Palace Heritage|Mid-range heritage hotel with rooftop restaurant|₹2000–4000/night\n🛏️|Zostel Jaipur|Best budget option near old city|₹400–700/bed',
+   tran:'🛺|Auto Rickshaw|Best for short distances — negotiate!\n🐪|Camel Cart|Old city tour — touristy but fun\n🚕|Ola/Uber|Available and reliable in Jaipur',
+   info:'Altitude|431m\nLanguage|Hindi, Rajasthani\nBest Month|Nov–Feb\nAirport|Jaipur International (7km)\nFrom Delhi|280 km',
+   tips:'📸|Photograph Hawa Mahal from Johari Bazaar at golden hour\n🛍️|Bargain hard in bazaars — first price is always inflated\n🌡️|Summers extremely hot — carry sunscreen and cotton clothes'},
+  {id:5,sid:3,name:'Udaipur',type:'Heritage City',desc:'City of Lakes — the most romantic city in Rajasthan with shimmering lakes and marble palaces.',img:'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=600&h=400&fit=crop',best:'Oct–Mar',
+   ov:'Udaipur, the City of Lakes, is built around several artificial lakes — Pichola, Fateh Sagar, Udai Sagar — with the Aravalli Hills as backdrop. The Lake Palace floating in the middle of Lake Pichola is one of the most photographed hotels in the world.\n\nThe City Palace, a complex of 11 palaces built by successive Maharanas over 400 years, is the grandest palace complex in Rajasthan.',
+   sp:'City Palace|11-palace complex built over 400 years by successive Maharanas|https://images.unsplash.com/photo-1599661046289-e31897846e41?w=300&h=200&fit=crop\nLake Pichola|Heart of Udaipur — boat rides to Jag Mandir and Lake Palace|https://images.unsplash.com/photo-1599661046289-e31897846e41?w=300&h=200&fit=crop\nJagdish Temple|Largest temple in Udaipur — 17th century Vishnu temple|https://images.unsplash.com/photo-1477587458883-47145ed31346?w=300&h=200&fit=crop',
+   adv:'Boat Ride on Lake Pichola\nCycling Tour of Old City\nKayaking on Fateh Sagar\nRajasthani Cuisine Cooking Class\nHeritage Walk with Local Guide',
+   food:'🍛|Rajasthani Thali|Unlimited thali with 15+ dishes — try Natraj Dining Hall\n🫓|Mirchi Vada|Stuffed chilli fritters — beloved street food\n🎂|Mawa Kachori|Sweet stuffed pastry from Shree Mishrilal Hotel\n🍺|Rooftop Bars|Panoramic lake view restaurants on Lal Ghat',
+   stay:'🏰|Lake Palace Hotel|Floating marble palace — Taj Hotels luxury|₹25000+/night\n🏡|Amet Haveli|Heritage lakeside hotel|₹4000–8000/night\n🛏️|Zostel Udaipur|Best hostel on Lake Pichola shore|₹500–900/bed',
+   tran:'🛺|Auto/Tuk-Tuk|Abundant autos for city travel\n🚢|Boat Ferry|Ferry on Lake Pichola|₹400/person\n🛵|Scooter Rental|Explore at your pace|₹300–500/day',
+   info:'Altitude|598m\nLanguage|Hindi, Rajasthani\nBest Month|Oct–Feb\nAirport|Maharana Pratap (22km)\nFrom Delhi|670 km',
+   tips:'🌅|Sunset from Sajjangarh Monsoon Palace is phenomenal\n📸|Best Lake Palace photo spot is Ambrai Ghat at dusk\n🎭|Bagore Ki Haveli cultural show at 7pm daily — excellent'},
+  {id:6,sid:4,name:'Alleppey',type:'Backwaters',desc:'Venice of the East — houseboat cruises through Kerala\'s tranquil backwaters.',img:'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&h=400&fit=crop',best:'Sep–Mar',
+   ov:'Alappuzha (Alleppey) is the heartland of Kerala\'s famous backwaters — a 900km network of lagoons, lakes, rivers and canals. An overnight houseboat (kettuvallam) cruise here is one of India\'s most extraordinary travel experiences.\n\nThe Nehru Trophy Boat Race in August on Punnamada Lake is Asia\'s most spectacular snake boat race. Paddy fields and fishing villages along the canals offer a glimpse of an unchanged way of life.',
+   sp:'Punnamada Lake|Setting of Nehru Trophy Boat Race — stunning houseboat destination|https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=300&h=200&fit=crop\nAlleppey Beach|Long sandy beach with an old British-era pier|https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=300&h=200&fit=crop\nMarari Beach|Pristine, quiet beach 14km from Alleppey|https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=300&h=200&fit=crop',
+   adv:'Houseboat Cruise (overnight — unmissable!)\nKayaking Through Canals\nCanoe Safari at Dawn\nCycling Along Bund Road\nFishing with Local Fishermen',
+   food:'🦞|Karimeen Pollichathu|Pearl spot fish cooked in banana leaf — Kerala specialty\n🍛|Kerala Sadya|Vegetarian feast on banana leaf\n🥥|Coconut Curries|Everything is coconut — fish curries, chutneys, rice\n🍌|Banana Chips|Freshly fried in coconut oil',
+   stay:'🛥️|Houseboat|The ONLY way to experience Alleppey — book DCBA certified|₹8000–25000/night\n🌿|Raheem Residency|Boutique heritage hotel — best in town|₹6000–10000/night\n🛏️|Budget Homestays|Family homestays in the backwaters|₹800–2000/night',
+   tran:'🛥️|Boat|State ferries connecting all backwater towns\n🚌|KSRTC Bus|To Kochi (1.5hrs), Trivandrum (3.5hrs)\n🚂|Train|Alleppey station in town centre',
+   info:'Altitude|Sea Level\nLanguage|Malayalam\nBest Month|Nov–Feb\nAirport|Cochin (84km)\nFrom Kochi|84 km',
+   tips:'📅|Book houseboats 1–2 months ahead in peak season\n🌿|Choose DCBA-certified houseboats for quality\n🦟|Carry strong mosquito repellent for backwater areas'},
+  {id:7,sid:5,name:'North Goa',type:'Beach & Party',desc:'Vibrant beaches, Portuguese heritage, beach parties and spectacular sunsets.',img:'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&h=400&fit=crop',best:'Nov–Feb',
+   ov:'North Goa is the livelier, more touristy part of Goa, with beaches from the crowded bustle of Baga and Calangute to the hippie haven of Anjuna and upscale Candolim. The Portuguese colonial heritage is visible in the stunning Old Goa churches.\n\nThe Basilica of Bom Jesus with the relics of St. Francis Xavier is a UNESCO World Heritage Site. Beach shacks with cold beer, fresh seafood and sunset DJ sets define the Goan magic.',
+   sp:'Basilica of Bom Jesus|UNESCO World Heritage baroque church with St. Francis Xavier relics|https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=300&h=200&fit=crop\nAnjuna Flea Market|Wednesday market — clothes, antiques, spices|https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=300&h=200&fit=crop\nChapora Fort|15th century fort with 360° views of Vagator beach|https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=300&h=200&fit=crop',
+   adv:'Water Sports at Baga (Jet Ski, Parasailing)\nScuba Diving at Grand Island\nSnorkelling at Bat Island\nNight Kayaking (Bioluminescent waters)\nCasino Cruise on Mandovi River',
+   food:'🦐|Goan Fish Curry Rice|Fish in kokum and coconut masala — the staple\n🍺|Kingfisher on the Beach|The quintessential Goa ritual\n🦀|Prawn Vindaloo|Spicy Portuguese-influenced prawn curry\n🧁|Bebinca|Layered Goan coconut dessert — 16 layers of joy',
+   stay:'🏨|W Goa|Luxury beachfront resort at Vagator|₹15000+/night\n🏡|Zostel Goa|Most social hostel at Anjuna|₹500–900/bed\n🌴|Beach Huts|Basic beach huts near water at Arambol|₹600–1500/night',
+   tran:'🛵|Scooter Rental|THE way to travel Goa|₹350–500/day\n🚕|Goa Miles|App-based taxi service\n🚌|Kadamba Bus|Cheap state buses between points',
+   info:'Altitude|Sea Level\nLanguage|Konkani, English, Hindi\nBest Month|Dec–Jan\nAirport|Dabolim (40km)\nFrom Mumbai|580 km',
+   tips:'🛵|Always wear a helmet — police checkpoints everywhere\n🌊|Check sea conditions before swimming — rip currents\n🎉|Sunburn festival at Vagator (Dec–Jan) is world-class'},
+  {id:8,sid:6,name:'Leh',type:'High Altitude Town',desc:'Gateway to Ladakh — monasteries, surreal landscapes and the world\'s highest motorable roads.',img:'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=600&h=400&fit=crop',best:'Jun–Sep',
+   ov:'Leh, at 3524m, is the capital of the Ladakh Union Territory and base for exploring one of the world\'s most dramatic landscapes. The 9-storey Leh Palace modelled after the Potala Palace dominates the old town.\n\nAncient Buddhist monasteries — Thiksey, Hemis, Diskit — perch on clifftops above turquoise rivers. Pangong Tso lake, Nubra Valley and Khardung La pass draw motorcyclists, trekkers and photographers worldwide.',
+   sp:'Pangong Tso Lake|Stunning high-altitude lake spanning India and China|https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=300&h=200&fit=crop\nThiksey Monastery|12-storey monastery resembling Potala Palace|https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=300&h=200&fit=crop\nNubra Valley|Sand dunes and Bactrian camels in the high Himalayas — surreal!|https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=300&h=200&fit=crop',
+   adv:'Motorcycle Ride to Khardung La (5359m)\nMarkha Valley Trek (5 days)\nRafting on Zanskar River (Grade 4–5)\nStargazing in Nubra Valley\nMountain Biking to Pangong',
+   food:'🍲|Thukpa|Tibetan noodle soup — everywhere and always good\n🥟|Momos|Steamed dumplings with yak meat filling\n🫖|Butter Tea|Salty, buttery tea that warms at altitude\n🍺|Chang|Local barley beer — try at a village homestay',
+   stay:'🏡|The Grand Dragon|Best luxury hotel in Leh with mountain views|₹12000+/night\n🏠|Stok Palace Heritage|200-year-old royal palace|₹8000–14000/night\n🛏️|Zostel Leh|High altitude adventure hostel|₹600–1000/bed',
+   tran:'✈️|Flight|Delhi to Leh 1.5hrs — fly in and acclimatise 2 days first\n🏍️|Motorcycle|Royal Enfield for Manali–Leh Highway|₹1200–1800/day\n🚌|Government Bus|To Nubra, Pangong, Kargil',
+   info:'Altitude|3524m\nLanguage|Ladakhi, Hindi, Urdu\nBest Month|July–August\nAirport|In town\nFrom Delhi|1000km by road',
+   tips:'⚠️|Acclimatise 2 full days before any activity — AMS is serious\n💊|Carry Diamox tablets for altitude sickness\n📋|Get Inner Line Permit for Pangong and Nubra — at DC office\n⛽|Fill petrol in Leh — no fuel beyond certain points'},
+];
+
+var DI=[
+  {id:1,cid:1,day:1,ttl:'Arrival & Old Manali',sub:'Manali, Himachal Pradesh',items:[{t:'12:00',h:'Arrive Manali',d:'Check in, rest and acclimatise at 2050m'},{t:'15:00',h:'Old Manali Walk',d:'Explore hippie cafes, guest houses and Manu Temple'},{t:'18:00',h:'Sunset at Hadimba',d:'Golden hour at the ancient wooden temple'},{t:'20:00',h:"Dinner at Johnson's",d:'Try Himachali dham and ginger tea'}]},
+  {id:2,cid:1,day:2,ttl:'Rohtang Pass Adventure',sub:'Manali, Himachal Pradesh',items:[{t:'06:00',h:'Early Start',d:'Leave at dawn — carry NGT permit for Rohtang'},{t:'09:00',h:'Rohtang Pass (3978m)',d:'Snow fields, stunning Pir Panjal views'},{t:'13:00',h:'Solang Valley',d:'Stop for paragliding or ATV rides (₹500-800)'},{t:'19:00',h:'Café Lazy Dog',d:'Famous Old Manali rooftop café — best pasta and apple cake'}]},
+  {id:3,cid:2,day:1,ttl:'Arrival & The Ridge',sub:'Shimla, Himachal Pradesh',items:[{t:'11:00',h:'Arrive Shimla',d:'Best by Toy Train from Kalka — 5 hour scenic journey'},{t:'14:00',h:'Mall Road Stroll',d:'Explore the famous promenade and colonial architecture'},{t:'16:00',h:'Christ Church',d:'Second oldest church in North India — stunning interior'},{t:'19:00',h:'The Ridge at Sunset',d:'Panoramic views of Shivalik ranges at golden hour'}]},
+  {id:4,cid:4,day:1,ttl:'Arrival & Amber Fort',sub:'Jaipur, Rajasthan',items:[{t:'10:00',h:'Arrive Jaipur',d:'Check into hotel in old city area'},{t:'11:00',h:'Amber Fort',d:'Hire a guide — the fort is vast and full of stories. Allow 3 hours'},{t:'15:00',h:'Nahargarh Fort',d:'Sunset from the ramparts — stunning panoramic view'},{t:'20:00',h:'Chokhi Dhani',d:'Rajasthani cultural village with dinner, folk dance and puppet shows'}]},
+  {id:5,cid:5,day:1,ttl:'Lake Pichola & City Palace',sub:'Udaipur, Rajasthan',items:[{t:'10:00',h:'City Palace',d:'Grand complex — allow 3–4 hours with guide'},{t:'14:00',h:'Boat Ride on Lake Pichola',d:'Evening boat past Jag Mandir and the Lake Palace'},{t:'17:00',h:'Sunset at Ambrai Ghat',d:'Best spot for Lake Palace sunset photography'},{t:'20:00',h:'Rooftop Dinner',d:'Book ahead at one of the lake-view restaurants'}]},
+  {id:6,cid:8,day:1,ttl:'Acclimatisation Day',sub:'Leh, Ladakh',items:[{t:'09:00',h:'Arrive & Rest',d:'Do NOT exert yourself. Altitude 3524m. Headaches normal.'},{t:'12:00',h:'Leh Market',d:'Short gentle walk through the bazaar at slow pace'},{t:'15:00',h:'Shanti Stupa',d:'Short uphill walk to the white stupa — great views'},{t:'19:00',h:'Early Dinner & Sleep',d:'Eat light, drink lots of water, sleep early'}]},
+  {id:7,cid:8,day:2,ttl:'Pangong Tso Day Trip',sub:'Leh, Ladakh',items:[{t:'05:00',h:'Early Departure',d:'Leave Leh by 5am — 5hr drive to Pangong Tso'},{t:'10:00',h:'Pangong Tso',d:'Breathtaking blue lake at 4350m — alien landscape'},{t:'13:00',h:'Lakeside Lunch',d:'Maggi and chai at a local tent — most beautiful backdrop ever'},{t:'16:00',h:'Return via Chang La',d:'Chang La pass at 5360m — third highest motorable road'}]},
+  {id:8,cid:3,day:1,ttl:'Arrival & River Aarti',sub:'Rishikesh, Uttarakhand',items:[{t:'12:00',h:'Arrive Rishikesh',d:'Check in near Ram Jhula for best location'},{t:'15:00',h:'Beatles Ashram',d:'Explore the famous abandoned ashram with Ganges graffiti art'},{t:'17:00',h:'Ganga Aarti',d:'Triveni Ghat sunset aarti — one of the most moving experiences in India'},{t:'20:00',h:'Little Buddha Café',d:'Rooftop overlooking the Ganges — try the banana pancakes!'}]},
+];
+
+var DSO=[
+  {id:1,ttl:'Manali in February: When the World Turns White',auth:'Rahul Mehra',bio:'Adventure traveller from Delhi | 22 states explored | Mountain addict',tag:'Himachal Pradesh',desc:"I went to Manali expecting snow. I didn't expect to find my entire perspective on life buried under three feet of it.",img:'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&h=400&fit=crop',date:'February 2024',story:"The bus from Delhi reached Manali at 6am. I stepped out into -8°C and the entire world was silent and white.\n\nI had booked what the hostel website described as a cosy mountain room. It was a wooden box. The shared bathroom had a bucket of lukewarm water. The window looked directly at a frozen waterfall. It was perfect.\n\nBy noon, Old Manali had transformed into something from a fairytale. The chai shops opened one by one, their smoky interiors full of Israeli backpackers, local teenagers and monks on their way somewhere important. I ate Siddu — local bread filled with poppy seeds and walnuts — and felt something shift inside me.\n\nOn the third day, a local man named Prakash took me to a spot above the treeline on his motorcycle. We drove in silence for 40 minutes as the valley fell away below us. At the top, we could see five Himalayan ranges.\n\nHe said something in Pahari. My translation app said: This is why we live here.\n\nI understood."},
+  {id:2,ttl:'The Golden Triangle on ₹15,000',auth:'Priya Nair',bio:'Budget travel blogger from Chennai | Backpacking India since 2018',tag:'Rajasthan',desc:"Delhi to Jaipur to Agra and back. It's the most done tourist circuit in India, and it's popular for a reason.",img:'https://images.unsplash.com/photo-1713682995521-22ec819b50ac?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHJhamFzdGhhbnxlbnwwfHwwfHx8MA%3D%3D',date:'January 2024',story:"Everyone told me to skip the Golden Triangle. Too touristy, they said. Nothing authentic left, the travel influencers posted from their ₹30,000 heritage hotels.\n\nI went anyway. With ₹15,000 and a rucksack.\n\nAmber Fort in the morning, before 9am, is nearly empty and costs ₹100. The same fort at 11am with tour groups costs ₹100 and feels like a Delhi Metro station. Go early.\n\nIn Udaipur, I paid ₹400 for a tiny room with a window directly facing Lake Pichola. The Lake Palace was right in front of me. I watched the sunset from my ₹400 window. They watched from their ₹40,000 room. We saw the same sky.\n\nThe Taj Mahal, when you finally see it, makes you understand why people have been writing poetry about it for 375 years. Nothing prepares you. You simply have to stand there and let it wash over you.\n\nI spent ₹14,700 total. The ₹300 I saved went on one last chai at Agra bus stand, watching the sun set over a country that keeps revealing new layers the more you look."},
+  {id:3,ttl:'Kerala Houseboat: 24 Hours of Complete Stillness',auth:'Arjun Krishnamurthy',bio:'IT professional from Bangalore | Weekend explorer | Kerala native',tag:'Kerala',desc:"My houseboat night on the Alleppey backwaters was the first time in three years I didn't check my phone for an entire evening.",img:'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&h=400&fit=crop',date:'November 2023',story:"The houseboat in Alleppey had no WiFi. The captain mentioned this apologetically as we boarded. I started to object — then stopped. Looked at the still brown water of the canal. Watched a kingfisher dive and emerge with something silver in its beak.\n\nThat's fine, I said. And meant it.\n\nWe glided out into the backwaters at 1pm. The cook emerged an hour later with karimeen pollichathu, fish curry, rice, avial and a coconut payasam that tasted like someone had distilled Kerala into a dessert.\n\nBy sunset, we had anchored near a village. Children waved from the banks. An old man sat on his porch. A woman was washing vessels on the steps — an image unchanged for five centuries.\n\nI sat on the upper deck with a cold Kingfisher and watched the last light leave the sky. Then the stars came out. More stars than I had seen since childhood.\n\nShivan brought hot filter coffee at 5:30am. I had been awake since 4, watching the mist rise off the water.\n\nI checked my phone when we docked at noon. 47 unread messages. I put the phone back in my pocket and started reading them. The water could wait."},
+  {id:4,ttl:'Leh-Manali Highway: 5 Days on a Royal Enfield',auth:'Vikram Singh',bio:'Motorcycle traveller and photographer | 20,000 km by bike every year',tag:'Ladakh',desc:'The most beautiful road in the world. I fell off twice and would not change a single moment.',img:'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=600&h=400&fit=crop',date:'July 2023',story:"People talk about the Leh-Manali highway like it's a road. It isn't. It's an experience that happens to involve motorcycles.\n\nDay one: Leh to Sarchu. 250km. Five mountain passes. The Gata Loops — 21 hairpin bends ascending 2000 feet in less than 3km. At the top of Baralacha La (4890m), I stopped to breathe and couldn't. The air was too thin. The view was too large.\n\nI fell off on Day 3, near Keylong. The gravel shifted and I went down slowly, almost gracefully. I sat up, checked my limbs, found them attached — and noticed I had slid to a stop six inches from a 400-metre drop.\n\nThe thing about this road is that it never lets you be comfortable. The altitude, the cold, the gravel, the river crossings — it demands your complete attention at every moment.\n\nI arrived in Manali at dusk on Day 5. Found a dhaba, ordered rajma chawal, and tried to explain to the family running it where I had come from.\n\nThe grandmother listened, nodded, and said something in Pahari. Her granddaughter translated: She says you are lucky. The mountain let you through."},
+  {id:5,ttl:'Solo in Varanasi: Everything I Was Afraid Of',auth:'Meera Joshi',bio:'Solo female traveller | 18 states done | Writes about travelling India as a woman',tag:'Uttar Pradesh',desc:'I arrived in Varanasi terrified. I left in love with one of the most intense, overwhelming, beautiful places on Earth.',img:'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=600&h=400&fit=crop',date:'October 2023',story:"Everyone warned me not to go to Varanasi alone as a woman. Too chaotic, too overwhelming, touts everywhere.\n\nThey weren't wrong about any of it. They just missed the point.\n\nI arrived at 5am by train. The old man cycling me through the dark lanes didn't try to upsell me anything. He just pedalled, and pointed out things: That's where Ram Lalla was born, according to the old people. That tree is 400 years old.\n\nThe Ganga Aarti at Dasaswamedh Ghat is one of those experiences that permanently alters the chemistry of your brain. The priests in orange silk, the flames, the conch shells, the river — it's not a performance, it's a prayer the city has been saying for 3,000 years.\n\nI got lost in the lanes at least four times. Each time, something unexpected happened: a woman invited me for chai. A boy walked me to my destination. An old man sat with me on the ghat steps and asked about my life.\n\nVaranasi is not a city you visit. It is a city that happens to you.\n\nI stayed four days instead of two. On the last morning, watching the sun rise over the Ganges from a wooden boat, I understood something I hadn't before: that life and death sitting so casually alongside each other is not something to be afraid of. It's something to be grateful for."},
+  {id:6,ttl:'Chopta-Tungnath: The Hidden Himalaya',auth:'Aditi Rawat',bio:'Trekker and nature writer from Uttarakhand | Garhwali roots, global journeys',tag:'Uttarakhand',desc:"The mini-Switzerland of Uttarakhand that most tourists miss while rushing to Kedarnath.",img:'https://images.unsplash.com/photo-1504457047772-27faf1c00561?w=600&h=400&fit=crop',date:'May 2024',story:"Chopta doesn't appear in travel brochures. The road is partly broken, the guest houses are basic, and the trek to Tungnath — the world's highest Shiva temple at 3680m — is steep enough to make you question your life choices.\n\nThis is precisely why it's perfect.\n\nI drove from Rishikesh to Chopta in a shared jeep — 8 hours of increasingly beautiful mountains. By the time we reached the meadows, the world had become a different colour.\n\nThe rhododendrons were in full bloom. The meadows were an impossible green. And in every direction, the Garhwal Himalayas: Kedarnath, Chaukhamba, Nanda Devi — giants standing in the blue sky.\n\nThe trek to Tungnath took two hours. I went at 5am for sunrise. There was no one else on the trail. Just the sound of my boots on the stone path, the wind in the alpine grass, and the occasional bell from the temple above.\n\nThe temple at sunrise, with snow peaks turning gold behind it, is the most purely beautiful thing I have seen in 31 years.\n\nCome here before they build a road. Come here before the tour operators discover it. Come here while you still have to earn it."},
+];
+
+var DPK=[
+  {id:1,icon:'👕',cat:'Clothing',items:['Thermal innerwear (2 pairs)','Moisture-wicking t-shirts (4)','Fleece jacket','Waterproof outer layer','Comfortable trek pants','Warm socks (4 pairs)']},
+  {id:2,icon:'🏥',cat:'Health & Safety',items:['First aid kit','ORS sachets','Altitude sickness tablets (Diamox)','Insect repellent','Sunscreen SPF 50+','Tiger Balm for muscle pain']},
+  {id:3,icon:'📱',cat:'Tech & Gear',items:['Portable power bank 20000mAh','Action camera / DSLR','Extra memory cards','Offline maps downloaded','Headlamp with extra batteries']},
+  {id:4,icon:'🎒',cat:'Bag Essentials',items:['40L main backpack','10L daypack for treks','Packing cubes','Rain cover for bag','Travel lock','Quick-dry towel']},
+];
+
+var DNT={
+  dest:'Spiti Valley',
+  state:'Himachal Pradesh',
+
+  // CHANGE: Trip dates updated to 2026
+  dates:'June 1 – June 14, 2026',
+
+  // CHANGE: Countdown start date
+  cdate:'2026-06-01',
+
+  hls:'🏔️|Spiti River Valley|Stark Himalayan desert cut by turquoise rivers\n🛕|Key Monastery|Thousand-year-old monastery on a hilltop fortress\n🌌|Stargazing|Zero light pollution — Milky Way visible to the naked eye\n🏍️|Kunzum Pass|5051m pass connecting Spiti to Lahaul'
+};
+
+var DHS={states:'15',cities:'60+',years:'5',stories:'80'};
+
+var DCO={
+  title:'Plan Your India Adventure',
+  desc:"Have a travel question? Want to collaborate or share your story? I'd love to hear.",
+  email:'Kaptaan653@gmail.com',
+  ig:'nikhil_3098',
+  loc:'Noida, Uttar Pradesh'
+};
+
+var DFO={
+  text:'A personal India travel journal — sharing the raw, real and remarkable from every corner of Bharat.',
+  copy:'© 2025 WanderSoul India. All adventures reserved.'
+};
+
+// ════════════════ LOAD DATA ════════════════
+function ld(){
+  return {
+    states:gs('states',DS), cities:gs('cities',DC), itin:gs('itin',DI),
+    stories:gs('stories',DSO), packing:gs('packing',DPK),
+    nt:gs('nt',DNT), hs:gs('hs',DHS), co:gs('co',DCO), fo:gs('fo',DFO)
+  };
+}
+
+// ════════════════ NAV SYSTEM ════════════════
+var curView = 'home';
+var views = ['home','place','itinerary','nexttrip','stories','storydetail','contact','adminlogin'];
+
+function nav(id) {
+  // Close mobile menu if open
+  var mm = document.getElementById('mobile-menu');
+  var hb = document.getElementById('ham-btn');
+  if (mm) mm.classList.remove('show');
+  if (hb) hb.classList.remove('active');
+
+  // Hide all views
+  views.forEach(function(v){
+    var el = document.getElementById('v-' + v);
+    if (el) el.className = 'view';
+  });
+
+  // Hide admin wrapper
+  var adminWrap = document.getElementById('adminWrap');
+  if (adminWrap) adminWrap.style.display = 'none';
+
+  // Reset nav links active state
+  ['home','itinerary','nexttrip','stories','contact'].forEach(function(k){
+    var nl = document.getElementById('nl-' + k);
+    if (nl) nl.classList.remove('on');
+  });
+
+  // Show main nav by default
+  var mainNav = document.getElementById('mainNav');
+  if (mainNav) mainNav.style.display = 'flex';
+
+  // Admin route
+  if (id === 'admin') {
+    if (!window.loggedIn) {
+      if (mainNav) mainNav.style.display = 'none';
+      var adminLogin = document.getElementById('v-adminlogin');
+      if (adminLogin) adminLogin.className = 'view on';
+    } else {
+      if (mainNav) mainNav.style.display = 'none';
+      if (adminWrap) adminWrap.style.display = 'flex';
+    }
+    return;
+  }
+
+  // Show selected view
+  curView = id;
+  var viewEl = document.getElementById('v-' + id);
+  if (viewEl) viewEl.className = 'view on';
+
+  // Highlight nav link
+  var nlEl = document.getElementById('nl-' + id);
+  if (nlEl) nlEl.classList.add('on');
+
+  // Scroll top
+  window.scrollTo({top: 0, behavior: 'smooth'});
+
+  // Render page-specific content
+  switch(id) {
+    case 'home': renderHome(); break;
+    case 'itinerary': renderItin(); break;
+    case 'nexttrip': renderNT(); startCD(); break;
+    case 'stories': renderStories(); break;
+    case 'contact': renderContact(); break;
+  }
+}
+
+// Hamburger toggle for mobile
+var hamBtn = document.getElementById('ham-btn');
+if (hamBtn) {
+  hamBtn.addEventListener('click', function(){
+    var mm = document.getElementById('mobile-menu');
+    mm.classList.toggle('show');
+    this.classList.toggle('active');
+  });
+}
+// ════════════════ HOME / HIERARCHY ════════════════
+var hierMode='india'; // india → states → cities
+
+function renderHome(){
+  var d=ld();
+  var setEl=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
+  setEl('hs-states',d.hs.states); setEl('hs-cities',d.hs.cities);
+  setEl('hs-years',d.hs.years); setEl('hs-stories',d.hs.stories);
+  setEl('foot-text',d.fo.text); setEl('foot-copy',d.fo.copy);
+  hierMode='india'; curStateId=null;
+  renderHier();
+}
+
+function renderHier(){
+  var d=ld();
+  var grid=document.getElementById('hier-grid');
+  var bc=document.getElementById('hier-bc');
+  if(!grid) return;
+  
+  // Breadcrumb
+  var bcH='<span class="bc-item on">🇮🇳 India</span>';
+  if(hierMode==='states'||hierMode==='cities'){
+    var st=d.states.find(function(s){return s.id===curStateId;});
+    if(st) bcH='<span class="bc-item" onclick="goIndia()">🇮🇳 India</span><span class="bc-sep">›</span><span class="bc-item '+(hierMode==='states'?'on':'')+'" onclick="goState('+curStateId+')">'+(st?st.name:'')+'</span>';
+  }
+  if(bc) bc.innerHTML=bcH;
+  
+  if(hierMode==='india'){
+    // Show India country card
+    grid.innerHTML='<div class="card" onclick="goIndia()"><div class="card-img"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&h=400&fit=crop" alt="India"><div class="card-badge">🇮🇳 Country</div></div><div class="card-body"><div class="card-loc">📍 South Asia</div><div class="card-title">India — Bharat</div><div class="card-desc">One country, a thousand worlds. Click to explore all states, cities and adventures across Bharat.</div><div class="card-foot"><div class="card-meta">Year Round</div><button class="card-arr">→</button></div></div></div>';
+    return;
+  }
+  
+  if(hierMode==='states'){
+    // Show all state cards
+    if(!d.states.length){grid.innerHTML='<div class="empty"><div class="ei">🗺️</div><h3>No states yet</h3><p>Add states in the Admin panel</p></div>';return;}
+    grid.innerHTML=d.states.map(function(st){
+      return '<div class="card" onclick="goState('+st.id+')"><div class="card-img"><img src="'+st.img+'" alt="'+st.name+'" onerror="this.parentNode.style.background=\'linear-gradient(135deg,#FF6B35,#F0A500)\'"><div class="card-badge">🗺️ State</div></div><div class="card-body"><div class="card-loc">📍 '+st.region+'</div><div class="card-title">'+st.name+'</div><div class="card-desc">'+st.desc+'</div><div class="card-foot"><div class="card-meta">Best: '+st.season+'</div><button class="card-arr">→</button></div></div></div>';
+    }).join('');
+    return;
+  }
+  
+  if(hierMode==='cities'){
+    // Show cities for current state
+    var stateCities=d.cities.filter(function(c){return c.sid===curStateId;});
+    if(!stateCities.length){grid.innerHTML='<div class="empty"><div class="ei">🏙️</div><h3>No cities yet for this state</h3><p>Add cities in the Admin panel</p></div>';return;}
+    grid.innerHTML=stateCities.map(function(c){
+      return '<div class="card" onclick="openCity('+c.id+')"><div class="card-img"><img src="'+c.img+'" alt="'+c.name+'" onerror="this.parentNode.style.background=\'linear-gradient(135deg,#FF6B35,#F0A500)\'"><div class="card-badge">'+c.type+'</div></div><div class="card-body"><div class="card-loc">📍 '+(d.states.find(function(s){return s.id===c.sid;})||{name:''}).name+'</div><div class="card-title">'+c.name+'</div><div class="card-desc">'+c.desc+'</div><div class="card-foot"><div class="card-meta">Best: '+(c.best||'Year Round')+'</div><button class="card-arr">→</button></div></div></div>';
+    }).join('');
+  }
+}
+
+function goIndia(){hierMode='states';curStateId=null;renderHier();document.getElementById('hier-grid').scrollIntoView({behavior:'smooth',block:'start'});}
+function goState(sid){hierMode='cities';curStateId=sid;renderHier();document.getElementById('hier-grid').scrollIntoView({behavior:'smooth',block:'start'});}
+function openCity(cid){
+  var d=ld();
+  var city=d.cities.find(function(c){return c.id===cid;});
+  if(!city) return;
+  curCityId=cid;
+  renderPlacePage(city,d);
+  nav('place');
+}
+
+// ════════════════ PLACE PAGE ════════════════
+function renderPlacePage(city,d){
+  var st=d.states.find(function(s){return s.id===city.sid;})||{name:''};
+  document.getElementById('ph-img').src=city.img;
+  document.getElementById('ph-title').textContent=city.name;
+  document.getElementById('ph-tags').innerHTML='<span class="ptag">🗺️ '+st.name+'</span><span class="ptag">🏷️ '+(city.type||'Destination')+'</span><span class="ptag">📅 '+(city.best||'Year Round')+'</span>';
+  document.getElementById('place-back').onclick=function(){nav('home');setTimeout(function(){if(curStateId)goState(curStateId);},100);};
+  
+  // Overview
+  var ovParas=(city.ov||city.desc||'').split('\n').filter(function(p){return p.trim();}).map(function(p){return '<p>'+p+'</p>';}).join('');
+  document.getElementById('ip-ov').innerHTML='<h2>About '+city.name+'</h2>'+ovParas;
+  
+  // Spots
+  var spArr=pipeParse(city.sp||'',3);
+  document.getElementById('ip-spots').innerHTML='<h2>Must-Visit Spots</h2><div class="spot-grid">'+spArr.map(function(s){
+    return '<div class="spot-card">'+(s[2]?'<img src="'+s[2]+'" alt="'+s[0]+'" onerror="this.style.display=\'none\'">':'<div style="height:120px;background:linear-gradient(135deg,var(--or),var(--gold));display:flex;align-items:center;justify-content:center;font-size:2rem">🏛️</div>')+'<div class="spot-body"><h4>'+(s[0]||'')+'</h4><p>'+(s[1]||'')+'</p></div></div>';
+  }).join('')+'</div>';
+  
+  // Adventure
+  var advArr=(city.adv||'').split('\n').filter(function(l){return l.trim();});
+  document.getElementById('ip-adv').innerHTML='<h2>Adventure Activities</h2>'+advArr.map(function(a){return '<div class="adv-item"><span>🎯</span><p>'+a+'</p></div>';}).join('');
+  
+  // Food
+  var foodArr=pipeParse(city.food||'',3);
+  document.getElementById('ip-food').innerHTML='<h2>Food & Culinary Experiences</h2><div class="food-grid">'+foodArr.map(function(f){return '<div class="food-card"><div class="fi">'+(f[0]||'🍽️')+'</div><h4>'+(f[1]||'')+'</h4><p>'+(f[2]||'')+'</p></div>';}).join('')+'</div>';
+  
+  // Stay
+  var stayArr=pipeParse(city.stay||'',4);
+  document.getElementById('ip-stay').innerHTML='<h2>Where to Stay</h2>'+stayArr.map(function(s){return '<div class="stay-row"><div class="stay-icon">'+(s[0]||'🏨')+'</div><div><h4>'+(s[1]||'')+'</h4><p>'+(s[2]||'')+'</p><div class="stay-price">'+(s[3]||'')+'</div></div></div>';}).join('');
+  
+  // Transport
+  var tranArr=pipeParse(city.tran||'',4);
+  document.getElementById('ip-trans').innerHTML='<h2>Getting Around</h2>'+tranArr.map(function(t){return '<div class="stay-row"><div class="stay-icon">'+(t[0]||'🚌')+'</div><div><h4>'+(t[1]||'')+'</h4><p>'+(t[2]||'')+'</p><div class="stay-price">'+(t[3]||'')+'</div></div></div>';}).join('');
+  
+  // Mini itinerary
+  var cityItins=d.itin.filter(function(i){return i.cid===city.id;}).sort(function(a,b){return a.day-b.day;});
+  document.getElementById('ip-itin').innerHTML='<h2>Itinerary for '+city.name+'</h2>'+(cityItins.length?
+    '<div>'+cityItins.map(function(day){return '<div class="mini-day"><div class="mini-head" onclick="toggleMini(this)"><div class="mini-badge"><span>'+day.day+'</span><span>DAY</span></div><div class="mini-info"><h4>'+day.ttl+'</h4><p>'+day.sub+'</p></div><span style="margin-left:auto;color:var(--muted)">+</span></div><div class="mini-body"><div class="mini-body-in">'+
+    (day.items||[]).map(function(it){return '<div class="tl-item"><div class="tl-dot"></div><div class="tl-time">'+it.t+'</div><div class="tl-info"><h5>'+it.h+'</h5><p>'+it.d+'</p></div></div>';}).join('')+
+    '</div></div></div>';}).join('')+'</div>':
+    '<p style="color:var(--muted)">No itinerary added for '+city.name+' yet.</p>');
+  
+  // Sidebar
+  var infoArr=pipeParse(city.info||'',2);
+  document.getElementById('ph-info').innerHTML=infoArr.map(function(i){return '<div class="info-row"><span>'+(i[0]||'')+'</span><span>'+(i[1]||'')+'</span></div>';}).join('');
+  
+  var tipsArr=pipeParse(city.tips||'',2);
+  document.getElementById('ph-tips').innerHTML=tipsArr.map(function(t){return '<div class="tip-item"><span>'+(t[0]||'💡')+'</span><span>'+(t[1]||'')+'</span></div>';}).join('');
+  
+  // Reset tabs
+  document.querySelectorAll('.itab').forEach(function(tb){tb.className='itab';});
+  document.querySelector('.itab').className='itab on';
+  document.querySelectorAll('.ipanel').forEach(function(p){p.className='ipanel';});
+  document.getElementById('ip-ov').className='ipanel on';
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.itab').forEach(function(t){t.className='itab';});
+  btn.className='itab on';
+  document.querySelectorAll('.ipanel').forEach(function(p){p.className='ipanel';});
+  document.getElementById('ip-'+id).className='ipanel on';
+}
+
+function toggleMini(head){
+  var body=head.nextElementSibling;
+  body.classList.toggle('on');
+  head.querySelector('span:last-child').textContent=body.classList.contains('on')?'−':'+';
+}
+
+// ════════════════ ITINERARY PAGE ════════════════
+function renderItin(){
+  var d=ld();
+  // States that have itinerary days (via their cities)
+  var stateTabsEl=document.getElementById('itin-states');
+  var validStates=d.states.filter(function(st){
+    return d.cities.some(function(c){return c.sid===st.id && d.itin.some(function(i){return i.cid===c.id;});});
+  });
+  if(!validStates.length){stateTabsEl.innerHTML='<span style="color:var(--muted);font-size:.85rem;padding:8px">No itineraries yet — add them in Admin</span>';document.getElementById('itin-cities').innerHTML='';document.getElementById('itin-days').innerHTML='';return;}
+  stateTabsEl.innerHTML=validStates.map(function(st,i){return '<button class="stab'+(i===0?' on':'')+'" onclick="selItinState('+st.id+',this)">'+st.name+'</button>';}).join('');
+  selItinState(validStates[0].id,stateTabsEl.querySelector('.stab'));
+}
+
+function selItinState(sid,btn){
+  document.querySelectorAll('.stab').forEach(function(t){t.className='stab';});
+  btn.className='stab on';
+  var d=ld();
+  var cties=d.cities.filter(function(c){return c.sid===sid && d.itin.some(function(i){return i.cid===c.id;});});
+  var ctEl=document.getElementById('itin-cities');
+  ctEl.innerHTML=cties.map(function(c,i){return '<button class="ctab'+(i===0?' on':'')+'" onclick="selItinCity('+c.id+',this)">'+c.name+'</button>';}).join('');
+  if(cties.length) selItinCity(cties[0].id,ctEl.querySelector('.ctab'));
+  else document.getElementById('itin-days').innerHTML='<div class="empty"><div class="ei">📋</div><h3>No itinerary for this state yet</h3></div>';
+}
+
+function selItinCity(cid,btn){
+  document.querySelectorAll('.ctab').forEach(function(t){t.className='ctab';});
+  btn.className='ctab on';
+  var d=ld();
+  var days=d.itin.filter(function(i){return i.cid===cid;}).sort(function(a,b){return a.day-b.day;});
+  var city=d.cities.find(function(c){return c.id===cid;})||{name:'?'};
+  document.getElementById('itin-days').innerHTML=days.length?days.map(function(day){
+    return '<div class="itin-card"><div class="itin-hd" onclick="toggleItin(this)"><div class="day-badge"><span>'+day.day+'</span><span>DAY</span></div><div class="itin-meta"><div class="itin-ttl">'+day.ttl+'</div><div class="itin-sub">📍 '+day.sub+'</div></div><button class="itin-tog">+</button></div><div class="itin-bd"><div class="itin-bd-in"><div class="timeline">'+
+    (day.items||[]).map(function(it){return '<div class="tl-row"><div class="tl-dot-lg"></div><div class="tl-t">'+it.t+'</div><div class="tl-txt"><h4>'+it.h+'</h4><p>'+it.d+'</p></div></div>';}).join('')+
+    '</div></div></div></div>';}).join(''):
+    '<div class="empty"><div class="ei">📋</div><h3>No itinerary for '+city.name+'</h3><p>Add days in the Admin panel</p></div>';
+}
+
+function toggleItin(hd){
+  var bd=hd.nextElementSibling;
+  var btn=hd.querySelector('.itin-tog');
+  bd.classList.toggle('on');
+  btn.textContent=bd.classList.contains('on')?'−':'+';
+}
+
+// ════════════════ NEXT TRIP ════════════════
+function renderNT(){
+  var d=ld();var nt=d.nt;
+  var setEl=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
+  setEl('nt-dest',nt.dest);setEl('nt-dest2',nt.dest);setEl('nt-state',nt.state||'');setEl('nt-dates',nt.dates);
+  var hlArr=pipeParse(nt.hls||'',3);
+  document.getElementById('nt-hls').innerHTML=hlArr.map(function(h){return '<div class="hl-card"><div class="hi">'+(h[0]||'✨')+'</div><h3>'+(h[1]||'')+'</h3><p>'+(h[2]||'')+'</p></div>';}).join('');
+  document.getElementById('pack-grid').innerHTML=d.packing.map(function(cat){return '<div class="pack-card"><h3>'+cat.icon+' '+cat.cat+'</h3>'+(cat.items||[]).map(function(it){return '<div class="pack-item"><input type="checkbox"><span>'+it+'</span></div>';}).join('')+'</div>';}).join('');
+}
+
+function startCD(){
+  if(cdTimer) clearInterval(cdTimer);
+  function tick(){
+    var nt=gs('nt',DNT);
+
+    // CHANGE: Countdown start date June 1, 2026
+    var target=new Date(nt.cdate||'2026-06-01');
+
+    var diff=target-new Date();
+    var setEl=function(id,v){var el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,'0');};
+    if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(function(id){setEl(id,0);});return;}
+    setEl('cd-d',Math.floor(diff/86400000));
+    setEl('cd-h',Math.floor((diff%86400000)/3600000));
+    setEl('cd-m',Math.floor((diff%3600000)/60000));
+    setEl('cd-s',Math.floor((diff%60000)/1000));
+  }
+  tick();cdTimer=setInterval(tick,1000);
+}
+
+// ════════════════ STORIES ════════════════
+function renderStories(){
+  var s=gs('stories',DSO);
+  document.getElementById('stories-grid').innerHTML=s.map(function(st){
+    return '<div class="story-card" onclick="openStory('+st.id+')"><img class="story-img" src="'+st.img+'" alt="'+st.ttl+'" onerror="this.style.background=\'linear-gradient(135deg,#FF6B35,#1C1C2E)\'"><div class="story-body"><div class="story-meta"><span class="story-tag">'+st.tag+'</span><span class="story-by">by '+st.auth+'</span></div><h3>'+st.ttl+'</h3><p>'+st.desc+'</p><div class="story-foot"><span class="story-date">📅 '+st.date+'</span><span class="read-more">Read Story →</span></div></div></div>';
+  }).join('');
+}
+
+function openStory(id){
+  var s=gs('stories',DSO);
+  var st=s.find(function(x){return x.id===id;});
+  if(!st) return;
+  document.getElementById('sd-img').src=st.img;
+  document.getElementById('sd-tag').textContent=st.tag;
+  document.getElementById('sd-by').textContent='by '+st.auth;
+  document.getElementById('sd-title').textContent=st.ttl;
+  document.getElementById('sd-av').textContent=st.auth?st.auth[0]:'✈️';
+  document.getElementById('sd-auth').textContent=st.auth;
+  document.getElementById('sd-bio').textContent=st.bio||'';
+  var paras=(st.story||st.desc||'').split('\n\n').filter(function(p){return p.trim();}).map(function(p){return '<p>'+p.replace(/\n/g,'<br>')+'</p>';}).join('');
+  document.getElementById('sd-body').innerHTML='<h2>'+st.ttl+'</h2>'+paras;
+  nav('storydetail');
+}
+
+// ════════════════ CONTACT ════════════════
+function renderContact(){
+  var c=gs('co',DCO);
+  var setEl=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
+  setEl('c-title',c.title);setEl('c-desc',c.desc);
+  setEl('c-email',c.email);setEl('c-ig',c.ig);setEl('c-loc',c.loc);
+}
+
+// ════════════════ ADMIN AUTH ════════════════
+function doLogin(){
+  var u=document.getElementById('al-user').value;
+  var p=document.getElementById('al-pass').value;
+  var err=document.getElementById('al-err');
+  if(u===AU&&p===AP){
+    loggedIn=true;err.className='al-err';
+    document.getElementById('v-adminlogin').className='view';
+    document.getElementById('mainNav').style.display='none';
+    document.getElementById('adminWrap').style.display='flex';
+    updateDS();
+  } else {err.className='al-err on';}
+}
+function doLogout(){
+  loggedIn=false;
+  document.getElementById('adminWrap').style.display='none';
+  nav('home');
+}
+document.getElementById('al-pass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+
+// ════════════════ ADMIN NAV ════════════════
+var aSecTitles={dashboard:'Dashboard',homestats:'Home Stats',states:'Manage States',cities:'Manage Cities',itinerary:'Itineraries',nexttrip:'Next Trip',stories:'Stories',packing:'Packing List',contact:'Contact',footer:'Footer'};
+
+function aNav(sec,el){
+  document.querySelectorAll('.anav').forEach(function(i){i.className='anav';});
+  if(el) el.className='anav on';
+  else {var items=document.querySelectorAll('.anav');for(var i=0;i<items.length;i++){if(items[i].textContent.toLowerCase().indexOf(sec.substring(0,4))>=0){items[i].className='anav on';break;}}}
+  document.querySelectorAll('.asec').forEach(function(s){s.className='asec';});
+  var se=document.getElementById('as-'+sec);if(se)se.className='asec on';
+  document.getElementById('adm-ttl').textContent=aSecTitles[sec]||sec;
+  loadASec(sec);
+}
+
+function loadASec(s){
+  if(s==='dashboard')updateDS();
+  if(s==='states')renderST();
+  if(s==='cities')renderCI();
+  if(s==='itinerary')renderIT();
+  if(s==='nexttrip')loadNTAdmin();
+  if(s==='stories')renderSO();
+  if(s==='packing')renderPK();
+  if(s==='contact')loadCOAdmin();
+  if(s==='footer')loadFOAdmin();
+  if(s==='homestats')loadHSAdmin();
+}
+
+function updateDS(){
+  var d=ld();
+  var setEl=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
+  setEl('ds-st',d.states.length);setEl('ds-ci',d.cities.length);
+  setEl('ds-so',d.stories.length);setEl('ds-it',d.itin.length);
+}
+
+// HOME STATS
+function loadHSAdmin(){var h=gs('hs',DHS);var sv=function(id,v){var el=document.getElementById(id);if(el)el.value=v||'';};sv('ah-st',h.states);sv('ah-ci',h.cities);sv('ah-yr',h.years);sv('ah-so',h.stories);}
+function saveHS(){ss('hs',{states:gv('ah-st'),cities:gv('ah-ci'),years:gv('ah-yr'),stories:gv('ah-so')});toast('Home stats saved ✓');}
+
+// STATES TABLE
+function renderST(){
+  var d=ld();
+  document.getElementById('st-tbody').innerHTML=d.states.map(function(st){
+    return '<tr><td><strong>'+st.name+'</strong></td><td>'+st.region+'</td><td>'+st.season+'</td><td><div class="act-btns"><button class="be" onclick="editState('+st.id+')">Edit</button><button class="bd" onclick="delState('+st.id+')">Delete</button></div></td></tr>';
+  }).join('');
+}
+function openModal(type,id){
+  if(type==='state'){
+    document.getElementById('ms-id').value=id||'';
+    document.getElementById('m-state-ttl').textContent=id?'Edit State':'Add State';
+    if(id){var st=gs('states',DS).find(function(s){return s.id===id;});if(st){sv('ms-name',st.name);sv('ms-reg',st.region);sv('ms-sea',st.season);sv('ms-cap',st.capital);sv('ms-desc',st.desc);sv('ms-img',st.img);}}
+    else{['ms-name','ms-reg','ms-sea','ms-cap','ms-desc','ms-img'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});}
+    document.getElementById('m-state').className='moverlay on';
+  }
+  if(type==='city'){
+    popSelState('mc-state');
+    document.getElementById('mc-id').value=id||'';
+    document.getElementById('m-city-ttl').textContent=id?'Edit City':'Add City';
+    if(id){var c=gs('cities',DC).find(function(x){return x.id===id;});if(c){sv('mc-name',c.name);sv('mc-type',c.type);sv('mc-best',c.best);sv('mc-desc',c.desc);sv('mc-img',c.img);sv('mc-ov',c.ov);sv('mc-sp',c.sp);sv('mc-adv',c.adv);sv('mc-food',c.food);sv('mc-stay',c.stay);sv('mc-tran',c.tran);sv('mc-info',c.info);sv('mc-tips',c.tips);document.getElementById('mc-state').value=c.sid;}}
+    else{['mc-name','mc-type','mc-best','mc-desc','mc-img','mc-ov','mc-sp','mc-adv','mc-food','mc-stay','mc-tran','mc-info','mc-tips'].forEach(function(f){var el=document.getElementById(f);if(el)el.value='';});}
+    document.getElementById('m-city').className='moverlay on';
+  }
+  if(type==='itin'){
+    popSelCity('mi-city');
+    document.getElementById('mi-id').value=id||'';
+    document.getElementById('m-itin-ttl').textContent=id?'Edit Day':'Add Itinerary Day';
+    if(id){var it=gs('itin',DI).find(function(x){return x.id===id;});if(it){document.getElementById('mi-city').value=it.cid;sv('mi-day',it.day);sv('mi-ttl',it.ttl);sv('mi-sub',it.sub);sv('mi-items',(it.items||[]).map(function(i){return i.t+'|'+i.h+'|'+i.d;}).join('\n'));}}
+    else{['mi-day','mi-ttl','mi-sub','mi-items'].forEach(function(f){var el=document.getElementById(f);if(el)el.value='';});}
+    document.getElementById('m-itin').className='moverlay on';
+  }
+  if(type==='story'){
+    document.getElementById('mso-id').value=id||'';
+    document.getElementById('m-story-ttl').textContent=id?'Edit Story':'Add Story';
+    if(id){var s=gs('stories',DSO).find(function(x){return x.id===id;});if(s){sv('mso-ttl',s.ttl);sv('mso-auth',s.auth);sv('mso-tag',s.tag);sv('mso-date',s.date);sv('mso-bio',s.bio);sv('mso-desc',s.desc);sv('mso-story',s.story);sv('mso-img',s.img);}}
+    else{['mso-ttl','mso-auth','mso-tag','mso-date','mso-bio','mso-desc','mso-story','mso-img'].forEach(function(f){var el=document.getElementById(f);if(el)el.value='';});}
+    document.getElementById('m-story').className='moverlay on';
+  }
+  if(type==='pack'){
+    document.getElementById('mp-id').value=id||'';
+    if(id){var pk=gs('packing',DPK).find(function(x){return x.id===id;});if(pk){sv('mp-icon',pk.icon);sv('mp-cat',pk.cat);sv('mp-items',(pk.items||[]).join('\n'));}}
+    else{['mp-icon','mp-cat','mp-items'].forEach(function(f){var el=document.getElementById(f);if(el)el.value='';});}
+    document.getElementById('m-pack').className='moverlay on';
+  }
+}
+function closeModal(id){document.getElementById(id).className='moverlay';}
+
+function editState(id){openModal('state',id);}
+function saveState(){
+  var arr=gs('states',DS);var id=gv('ms-id');
+  var ns={id:id?parseInt(id):Date.now(),name:gv('ms-name'),region:gv('ms-reg'),season:gv('ms-sea'),capital:gv('ms-cap'),desc:gv('ms-desc'),img:gv('ms-img')};
+  if(!ns.name){toast('Name required');return;}
+  if(id){var idx=arr.findIndex(function(x){return x.id===parseInt(id);});if(idx>=0)arr[idx]=ns;else arr.push(ns);}else arr.push(ns);
+  ss('states',arr);closeModal('m-state');renderST();updateDS();toast('State saved ✓');
+}
+function delState(id){if(!confirm('Delete this state and its cities?'))return;
+  ss('states',gs('states',DS).filter(function(x){return x.id!==id;}));
+  ss('cities',gs('cities',DC).filter(function(x){return x.sid!==id;}));
+  renderST();updateDS();toast('Deleted');}
+
+// CITIES TABLE
+function renderCI(){
+  var d=ld();
+  document.getElementById('ci-tbody').innerHTML=d.cities.map(function(c){
+    var sn=(d.states.find(function(s){return s.id===c.sid;})||{name:'?'}).name;
+    return '<tr><td><strong>'+c.name+'</strong></td><td>'+sn+'</td><td>'+c.type+'</td><td><div class="act-btns"><button class="be" onclick="editCity('+c.id+')">Edit</button><button class="bd" onclick="delCity('+c.id+')">Delete</button></div></td></tr>';
+  }).join('');
+}
+function editCity(id){openModal('city',id);}
+function saveCity(){
+  var arr=gs('cities',DC);var id=gv('mc-id');
+  var nc={id:id?parseInt(id):Date.now(),sid:parseInt(gv('mc-state'))||0,name:gv('mc-name'),type:gv('mc-type'),best:gv('mc-best'),desc:gv('mc-desc'),img:gv('mc-img'),ov:gv('mc-ov'),sp:gv('mc-sp'),adv:gv('mc-adv'),food:gv('mc-food'),stay:gv('mc-stay'),tran:gv('mc-tran'),info:gv('mc-info'),tips:gv('mc-tips')};
+  if(!nc.name){toast('City name required');return;}
+  if(id){var idx=arr.findIndex(function(x){return x.id===parseInt(id);});if(idx>=0)arr[idx]=nc;else arr.push(nc);}else arr.push(nc);
+  ss('cities',arr);closeModal('m-city');renderCI();updateDS();toast('City saved ✓');
+}
+function delCity(id){if(!confirm('Delete?'))return;ss('cities',gs('cities',DC).filter(function(x){return x.id!==id;}));renderCI();updateDS();toast('Deleted');}
+
+// ITINERARY TABLE
+function renderIT(){
+  var d=ld();
+  document.getElementById('it-tbody').innerHTML=d.itin.map(function(i){
+    var cn=(d.cities.find(function(c){return c.id===i.cid;})||{name:'?'}).name;
+    return '<tr><td>'+cn+'</td><td>Day '+i.day+'</td><td>'+i.ttl+'</td><td><div class="act-btns"><button class="be" onclick="editItin('+i.id+')">Edit</button><button class="bd" onclick="delItin('+i.id+')">Delete</button></div></td></tr>';
+  }).join('');
+}
+function editItin(id){openModal('itin',id);}
+function saveItin(){
+  var arr=gs('itin',DI);var id=gv('mi-id');
+  var items=gv('mi-items').split('\n').filter(function(l){return l.trim();}).map(function(l){var p=l.split('|');return{t:p[0]||'',h:p[1]||'',d:p[2]||''};});
+  var ni={id:id?parseInt(id):Date.now(),cid:parseInt(gv('mi-city'))||0,day:parseInt(gv('mi-day'))||1,ttl:gv('mi-ttl'),sub:gv('mi-sub'),items:items};
+  if(!ni.ttl){toast('Title required');return;}
+  if(id){var idx=arr.findIndex(function(x){return x.id===parseInt(id);});if(idx>=0)arr[idx]=ni;else arr.push(ni);}else arr.push(ni);
+  ss('itin',arr);closeModal('m-itin');renderIT();updateDS();toast('Itinerary day saved ✓');
+}
+function delItin(id){if(!confirm('Delete?'))return;ss('itin',gs('itin',DI).filter(function(x){return x.id!==id;}));renderIT();updateDS();toast('Deleted');}
+
+// NEXT TRIP ADMIN
+function loadNTAdmin(){var nt=gs('nt',DNT);sv('ant-d',nt.dest);sv('ant-s',nt.state);sv('ant-dr',nt.dates);sv('ant-cd',nt.cdate);sv('ant-hl',nt.hls);}
+function saveNT(){ss('nt',{dest:gv('ant-d'),state:gv('ant-s'),dates:gv('ant-dr'),cdate:gv('ant-cd'),hls:gv('ant-hl')});toast('Next trip saved ✓');}
+
+// STORIES TABLE
+function renderSO(){
+  var s=gs('stories',DSO);
+  document.getElementById('so-tbody').innerHTML=s.map(function(st){
+    return '<tr><td><strong>'+st.ttl.substring(0,45)+'</strong></td><td>'+st.auth+'</td><td>'+st.tag+'</td><td><div class="act-btns"><button class="be" onclick="editStory('+st.id+')">Edit</button><button class="bd" onclick="delStory('+st.id+')">Delete</button></div></td></tr>';
+  }).join('');
+}
+function editStory(id){openModal('story',id);}
+function saveStory(){
+  var arr=gs('stories',DSO);var id=gv('mso-id');
+  var ns={id:id?parseInt(id):Date.now(),ttl:gv('mso-ttl'),auth:gv('mso-auth'),tag:gv('mso-tag'),date:gv('mso-date'),bio:gv('mso-bio'),desc:gv('mso-desc'),story:gv('mso-story'),img:gv('mso-img')};
+  if(!ns.ttl){toast('Title required');return;}
+  if(id){var idx=arr.findIndex(function(x){return x.id===parseInt(id);});if(idx>=0)arr[idx]=ns;else arr.push(ns);}else arr.push(ns);
+  ss('stories',arr);closeModal('m-story');renderSO();updateDS();toast('Story saved ✓');
+}
+function delStory(id){if(!confirm('Delete?'))return;ss('stories',gs('stories',DSO).filter(function(x){return x.id!==id;}));renderSO();updateDS();toast('Deleted');}
+
+// PACKING TABLE
+function renderPK(){
+  var p=gs('packing',DPK);
+  document.getElementById('pk-tbody').innerHTML=p.map(function(cat){
+    return '<tr><td>'+cat.icon+'</td><td><strong>'+cat.cat+'</strong></td><td style="font-size:.8rem;color:var(--muted)">'+(cat.items||[]).slice(0,2).join(', ')+((cat.items||[]).length>2?'...':'')+'</td><td><div class="act-btns"><button class="be" onclick="editPack('+cat.id+')">Edit</button><button class="bd" onclick="delPack('+cat.id+')">Delete</button></div></td></tr>';
+  }).join('');
+}
+function editPack(id){openModal('pack',id);}
+function savePack(){
+  var arr=gs('packing',DPK);var id=gv('mp-id');
+  var nc={id:id?parseInt(id):Date.now(),icon:gv('mp-icon')||'📦',cat:gv('mp-cat'),items:gv('mp-items').split('\n').filter(function(l){return l.trim();})};
+  if(!nc.cat){toast('Category required');return;}
+  if(id){var idx=arr.findIndex(function(x){return x.id===parseInt(id);});if(idx>=0)arr[idx]=nc;else arr.push(nc);}else arr.push(nc);
+  ss('packing',arr);closeModal('m-pack');renderPK();toast('Packing saved ✓');
+}
+function delPack(id){if(!confirm('Delete?'))return;ss('packing',gs('packing',DPK).filter(function(x){return x.id!==id;}));renderPK();toast('Deleted');}
+
+// CONTACT & FOOTER ADMIN
+function loadCOAdmin(){var c=gs('co',DCO);sv('ac-t',c.title);sv('ac-d',c.desc);sv('ac-e',c.email);sv('ac-i',c.ig);sv('ac-l',c.loc);}
+function saveCont(){ss('co',{title:gv('ac-t'),desc:gv('ac-d'),email:gv('ac-e'),ig:gv('ac-i'),loc:gv('ac-l')});toast('Contact saved ✓');}
+function loadFOAdmin(){var f=gs('fo',DFO);sv('af-t',f.text);sv('af-c',f.copy);}
+function saveFoot(){ss('fo',{text:gv('af-t'),copy:gv('af-c')});toast('Footer saved ✓');}
+
+// MODAL CLOSE ON OUTSIDE CLICK
+document.querySelectorAll('.moverlay').forEach(function(mo){
+  mo.addEventListener('click',function(e){if(e.target===mo)mo.className='moverlay';});
+});
+
+// HELPERS
+function pipeParse(text,cols){return(text||'').split('\n').filter(function(l){return l.trim();}).map(function(l){return l.split('|');});}
+function gv(id){var el=document.getElementById(id);return el?el.value:'';}
+function sv(id,v){var el=document.getElementById(id);if(el)el.value=v||'';}
+function popSelState(selId){var sel=document.getElementById(selId);if(!sel)return;var sts=gs('states',DS);sel.innerHTML=sts.map(function(s){return'<option value="'+s.id+'">'+s.name+'</option>';}).join('');}
+function popSelCity(selId){var sel=document.getElementById(selId);if(!sel)return;var cs=gs('cities',DC);var sts=gs('states',DS);sel.innerHTML=cs.map(function(c){var sn=(sts.find(function(s){return s.id===c.sid;})||{name:'?'}).name;return'<option value="'+c.id+'">'+c.name+' ('+sn+')</option>';}).join('');}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.className='toast on';setTimeout(function(){t.className='toast';},3000);}
+
+// ════════════════ INIT ════════════════
+document.getElementById('adminWrap').style.display='none';
+document.getElementById('mainNav').style.display='flex';
+nav('home');
+
+function toggleMenu(){
+  var m=document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+}
+</script>
+</body>
+</html>
